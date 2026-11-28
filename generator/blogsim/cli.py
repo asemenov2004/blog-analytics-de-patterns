@@ -114,7 +114,9 @@ def cmd_stream(cfg: Config, conn: Connections, args) -> dict:
 
     run_id = args.run_id or default_run_id("stream")
     _, truth_storage = storages(args.out, cfg, conn, run_id)
-    start = time.time()
+    wall0 = time.time()
+    # модельное время может начинаться в прошлом: тогда события «из прошлого» идут в темпе --speed
+    start = parse_ts(args.start) if args.start else wall0
     end = start + args.minutes * 60 * args.speed  # в «симулированных» секундах
     model = TrafficModel(cfg, start, random.Random(cfg.seed))
     delivery = Delivery(cfg, model, random.Random(cfg.seed + 1))
@@ -125,7 +127,7 @@ def cmd_stream(cfg: Config, conn: Connections, args) -> dict:
                      cfg.storage.visits_topic)
     try:
         for rec in delivery.records(end, drain=False):
-            wait = start + (rec.arrival - start) / args.speed - time.time()
+            wait = wall0 + (rec.arrival - start) / args.speed - time.time()
             if wait > 0:
                 time.sleep(wait)
             sink.write(rec)
@@ -192,6 +194,7 @@ def build_parser() -> argparse.ArgumentParser:
     st = sub.add_parser("stream", parents=[common], help="визиты в Kafka в реальном времени")
     st.add_argument("--minutes", type=float, default=10, help="длительность по часам стены")
     st.add_argument("--speed", type=float, default=1.0, help="ускорение модельного времени")
+    st.add_argument("--start", help="начало модельного времени, ISO 8601 (по умолчанию — сейчас)")
     st.set_defaults(func=cmd_stream)
 
     ol = sub.add_parser("oltp", parents=[common], help="поток изменений в Postgres")

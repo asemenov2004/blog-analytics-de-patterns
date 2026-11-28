@@ -1,0 +1,32 @@
+{
+  "run_id": "lab02-stream",
+  "mode": "stream",
+  "start": 1795737600.0,
+  "speed": 20.0,
+  "minutes": 15.0,
+  "seed": 42,
+  "topic": "visits_lab02",
+  "records": 189410,
+  "original_records": 187617,
+  "first_arrival": "2026-11-27T00:00:01.357Z",
+  "last_arrival": "2026-11-27T04:59:59.903Z",
+  "schema_versions": {
+    "1": 189410
+  },
+  "defects": {
+    "bot": 29338,
+    "duplicate": 1793,
+    "late": 1109,
+    "malformed": 956,
+    "orphan_article": 365,
+    "out_of_order": 9487
+  },
+  "partition_defects": [],
+  "visits_by_event_hour": {
+    "2026-11-27T00": 29814,
+    "2026-11-27T01": 31979,
+    "2026-11-27T02": 32463,
+    "2026-11-27T03": 31255,
+    "2026-11-27T04": 31982
+  }
+}

@@ -135,7 +135,7 @@ Python + Faker, CLI, конфиг в YAML, фиксированный `seed` →
 | Dead-Letter ⭐ | битые события → DLQ-топик + таблица с причиной | ✅ |
 | Windowed Deduplicator ⭐ | дедуп в стриме по `event_id` в окне (watermark) | ✅ |
 | Late Data Detector ⭐ | watermark, учёт и вывод опоздавших событий | ✅ |
-| Static Late Data Integrator | ежедневный перепрогон последних N дней | ✅ |
+| Static Late Data Integrator | каждый часовой запуск перепрогоняет фиксированное окно (2 часа назад) | ✅ |
 | Dynamic Late Data Integrator ⭐ | перепрогон только тех партиций, куда реально пришли опоздавшие | ✅ |
 | Filter Interceptor | фильтрация со счётчиками по причинам отбраковки | ✅ |
 | Checkpointer ⭐ | чекпоинты стрима, демо: kill → рестарт без потерь и дублей | ✅ |
