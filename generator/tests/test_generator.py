@@ -175,3 +175,21 @@ def test_provider_snapshots_differ_but_share_base(tmp_path: Path):
     assert rows_a != rows_b, "поставщик неидемпотентен: снимки различаются"
     base = {r["device_id"] for r in rows_a if r["device_id"] <= cfg.provider.devices}
     assert len(base) == cfg.provider.devices
+
+
+# ------------------------------------------------------------------ эталон по часам (лаба 2)
+def test_visits_by_hour_matches_defect_log(tmp_path: Path):
+    cfg = load_config()
+    summary = run_batch(cfg, START, 2, DirStorage(tmp_path / "landing"), DirStorage(tmp_path / "truth"), "h1")
+    log = [json.loads(x) for x in (tmp_path / "truth/runs/h1/defects.jsonl").read_text().splitlines()]
+    excluded = sum(1 for r in log if "duplicate" not in r["defects"]
+                   and {"malformed", "bot", "orphan_article"} & set(r["defects"]))
+    assert sum(summary["visits_by_event_hour"].values()) == summary["original_records"] - excluded
+    assert all(len(h) == 13 for h in summary["visits_by_event_hour"])  # YYYY-MM-DDTHH
+
+
+def test_orphan_articles_never_collide_with_catalog():
+    cfg = load_config(overrides=["defects.orphan_refs_pct=5"])
+    model = TrafficModel(cfg, START, random.Random(cfg.seed))
+    orphans = [v.article_id for v in model.visits(START + HOUR) if "orphan_article" in v.defects]
+    assert orphans and min(orphans) > cfg.catalog.articles + 1_000_000

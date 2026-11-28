@@ -1,19 +1,36 @@
-# Лабораторная 2. Обработка ошибок в потоке визитов
+# Лаба 2 — Паттерны обработки ошибок (гл. 3)
 
-В таблицах отчёта приведены результаты сохранённых запусков. Для защиты достаточно Word и файлов results.json и spark-results.json.
+Полный прогон — [demo.sh](demo.sh), около 45 минут. Цифры — `results.json`, отчёт — `python reports/lab-02/make_report.py`.
 
-Из корня репозитория, PowerShell:
+## Что происходит
 
-    python labs/lab-02-errors/bench.py --sizes 1000 10000 50000 --repeats 3 --seed 42 --batch 250
-    ./labs/lab-02-errors/demo.ps1 -Sizes 1000,10000 -Repeats 3 -Seed 42
-    python reports/lab-02/make_report.py
+```
+blogsim stream ──► Kafka visits_lab02 ──► visits_errors_stream.py (Spark, withWatermark + foreachBatch)
+  (дубли, опоздания до 4 ч,                  ├─ брак          → Delta dead_letter + топик visits_lab02_dlq
+   битые, боты, висячие ссылки)              ├─ фильтры       → filter_stats (счётчик на каждое условие)
+                                             ├─ опоздавшие    → visits_late       (event_time < watermark)
+                                             ├─ дубли         → отбрасываются по dedup_state
+                                             └─ чистые        → visits_clean
+                         Airflow: visits_stats_static / visits_stats_dynamic ──► gold_visits_hourly_*
+```
 
-Первая команда требует только Python 3.10+. Вторая использует локальные образы первой лабораторной, Docker Desktop, Redpanda и SeaweedFS. Третья использует python-docx и Pillow. Длительность измеряется через perf_counter. Каждый размер задаёт точное число доставок, включая повторные и ошибочные сообщения. Генерация вынесена за пределы времени обработки. SQLite использует временную базу на повтор. Spark получает отдельный топик, DLQ, Delta-пути и checkpoint на эксперимент. Результаты Spark остаются в бакете lake/lab02 и в топиках lab02_* для просмотра через Redpanda Console.
+| Паттерн | Где | Как |
+|---|---|---|
+| Dead-Letter | [visits_errors_stream.py](../../pipelines/spark/errors/visits_errors_stream.py) | причина разбора, исходный текст и метаданные задания → Delta + Kafka; при доле брака > 20% задание останавливается |
+| Filter Interceptor | там же | условия фильтра — флаги `bot_user_agent`, `unknown_article`, `unsupported_schema_version`; счётчик на каждое условие и батч |
+| Late Data Detector | там же | watermark батча из `checkpoint/offsets/<id>`, опоздавшие → `visits_late` ([ADR-0007](../../docs/adr/0007-late-capture-and-dedup-state.md)) |
+| Windowed Deduplicator | там же | ключи в Delta `dedup_state`, удаляются за watermark |
+| Checkpointer | там же + demo.sh | `checkpointLocation`, падение посреди работы → рестарт; `txnAppId/txnVersion` против задвоения |
+| Static Late Data Integrator | [visits_late_integrators.py](../../pipelines/airflow/dags/visits_late_integrators.py) | `visits_stats_static`: текущий час + `.expand` на 2 часа назад |
+| Dynamic Late Data Integrator | там же, [late_partitions.py](../../pipelines/spark/errors/late_partitions.py) | `visits_stats_dynamic`: таблица состояний разделов, `depends_on_past` |
 
-bench.py содержит источник, независимый подсчёт ожидаемых исходов, поштучную обработку и контроль восстановления. Повторный запуск скрипта меняет локальный JSON с измерениями. --out позволяет сохранить альтернативную серию отдельно. demo.ps1 перезаписывает spark-results.json результатами текущей серии. Размеры передаются массивом целых. Для нескольких повторов на стенде допустимо указать один размер несколько раз.
+Сверка с журналом `blogsim` — [lab02_checks.py](../../pipelines/spark/checks/lab02_checks.py).
 
-Путь на стенде: publish.py → Kafka (одна партиция на эксперимент) → Spark availableNow → Delta raw → классификация → Delta DLQ и Kafka DLQ, оперативная и исправленные часовые витрины. Порядок событий задаёт Kafka offset. Для контролируемого эксперимента используется относительное модельное время в секундах, event_id — числовой ключ визита. Это отдельный генератор главы 3, оба режима получают одинаковые байты JSON событий. Схема отличается от обычного blogsim; топик visits первой лабы не используется.
+## Стенд
 
-Сравнение count по всем часам со словарём генератора обязательно для обеих стратегий. При несовпадении скрипт завершается ошибкой. Выход DLQ — исходное сообщение и причина. Перезапуск Kafka writer по тому же topic вручную может добавить дубли, поэтому сценарий создаёт уникальные топики. Опыт аварийного завершения с незавершённой транзакцией выполнен в SQLite; Spark демонстрирует повторное чтение с checkpoint после штатной остановки. Классификация Spark выполняется по конечной поставке оконными SQL-функциями; ограниченное активное состояние ключей показано отдельно в SQLite.
+```bash
+docker compose -f docker/compose.yml --profile core --profile airflow up -d --wait
+```
 
-Дополнительная проверка сохранённых топиков: ./labs/lab-02-errors/verify-dlq.ps1 сравнивает разницу offsets единственной партиции DLQ с числом ошибок JSON и схемы.
+Airflow: http://localhost:18088 (admin / admin), Redpanda Console: http://localhost:18080.
+Таблицы — в бакете `lake`, префикс `errors/`.

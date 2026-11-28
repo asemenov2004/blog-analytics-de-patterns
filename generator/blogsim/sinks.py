@@ -125,12 +125,17 @@ class TruthLog:
         self.versions: Counter[int] = Counter()
         self.first_arrival = self.last_arrival = None
         self.partition_defects: list[dict] = []
+        # эталон для витрин: сколько настоящих визитов (без дублей, битых, ботов и висячих ссылок)
+        # доставлено по каждому часу времени события
+        self.visits_by_hour: Counter[str] = Counter()
 
     def add(self, rec: Record) -> None:
         self.records += 1
         self.versions[rec.schema_version] += 1
         if "duplicate" not in rec.defects:
             self.originals += 1
+            if not {"malformed", "bot", "orphan_article"} & set(rec.defects):
+                self.visits_by_hour[iso(rec.event_time)[:13]] += 1
         self.first_arrival = self.first_arrival or rec.arrival
         self.last_arrival = rec.arrival
         if rec.defects:
@@ -154,6 +159,7 @@ class TruthLog:
             "schema_versions": {str(k): v for k, v in sorted(self.versions.items())},
             "defects": dict(sorted(self.counts.items())),
             "partition_defects": self.partition_defects,
+            "visits_by_event_hour": dict(sorted(self.visits_by_hour.items())),
         }
 
     def close(self) -> dict:

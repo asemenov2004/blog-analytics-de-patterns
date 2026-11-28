@@ -136,7 +136,8 @@ class TrafficModel:
         if s.bot:
             v.defects.append("bot")
         if rng.random() < d.orphan_refs_pct / 100:
-            v.article_id = self.cfg.catalog.articles + rng.randint(1, 1000)
+            # далеко за пределами каталога: статьи, добавленные потом через oltp, с этими id не пересекутся
+            v.article_id = self.cfg.catalog.articles + 1_000_000 + rng.randint(1, 1000)
             v.defects.append("orphan_article")
         return v
 

@@ -54,7 +54,7 @@ docker compose -f docker/compose.yml --profile core --profile spark down
 |---|---|---|
 | 0 | Стенд, генератор, процесс | ✅ `lab-00` |
 | 1 | [Приём данных (гл. 2)](labs/lab-01-ingestion/) | ✅ |
-| 2 | [Обработка ошибок, регулируемый объём и замеры (гл. 3)](labs/lab-02-errors/) | ✅ |
+| 2 | [Обработка ошибок (гл. 3)](labs/lab-02-errors/) | ✅ |
 
 ## Генератор `blogsim`
 
@@ -64,7 +64,7 @@ docker compose -f docker/compose.yml --profile core --profile spark down
 |---|---|
 | `bootstrap` | бакеты S3, топики, сидинг Postgres. Повторный запуск безопасен |
 | `batch --start ... --hours N` | JSONL по часам доставки `landing/visits/date=/hour=` + `_SUCCESS` |
-| `stream --minutes N [--speed K]` | визиты в топик `visits` в реальном времени, ключ — `user_id` |
+| `stream --minutes N [--speed K] [--start ISO]` | визиты в топик `visits` в темпе модельного времени (можно начать в прошлом), ключ — `user_id` |
 | `oltp --ops N --per-second R` | вставки, обновления и удаления в `users` / `articles` |
 | `provider` | снимок справочника устройств «внешнего поставщика» + событие в `provider_events` |
 
