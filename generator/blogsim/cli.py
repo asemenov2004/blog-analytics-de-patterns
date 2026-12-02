@@ -132,6 +132,8 @@ def cmd_stream(cfg: Config, conn: Connections, args) -> dict:
                 time.sleep(wait)
             sink.write(rec)
             truth.add(rec)
+            if args.limit and truth.records >= args.limit:  # замеры: ровно N доставок
+                break
     except KeyboardInterrupt:
         print("остановлено, сохраняю журнал", file=sys.stderr)
     finally:
@@ -195,6 +197,7 @@ def build_parser() -> argparse.ArgumentParser:
     st.add_argument("--minutes", type=float, default=10, help="длительность по часам стены")
     st.add_argument("--speed", type=float, default=1.0, help="ускорение модельного времени")
     st.add_argument("--start", help="начало модельного времени, ISO 8601 (по умолчанию — сейчас)")
+    st.add_argument("--limit", type=int, help="остановиться после N доставленных сообщений")
     st.set_defaults(func=cmd_stream)
 
     ol = sub.add_parser("oltp", parents=[common], help="поток изменений в Postgres")

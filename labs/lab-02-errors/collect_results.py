@@ -42,8 +42,11 @@ def dag_runs(dag_id: str) -> list[dict]:
     out = []
     for run in af.runs(dag_id):
         tis = af.tasks(dag_id, run["dag_run_id"])
-        entry = {"hour": run["logical_date"][11:13], "state": run["state"],
-                 "integrated": sum(t["task_id"] == "integrate_late_data" and t["state"] == "success" for t in tis)}
+        integ = [t for t in tis if t["task_id"] == "integrate_late_data" and t["state"] == "success"]
+        entry = {"hour": run["logical_date"][11:13], "state": run["state"], "integrated": len(integ),
+                 # стоимость: суммарное время задач (без ожидания в очереди)
+                 "integrate_s": round(sum(t.get("duration") or 0 for t in integ), 1),
+                 "tasks_s": round(sum(t.get("duration") or 0 for t in tis), 1)}
         if dag_id == "visits_stats_dynamic":
             gen = next((t for t in tis if t["task_id"].startswith("get_late")), None)
             if gen and gen["state"] == "success":
