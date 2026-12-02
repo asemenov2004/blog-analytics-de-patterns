@@ -165,32 +165,44 @@
       {
         "hour": "00",
         "state": "success",
-        "integrated": 2
+        "integrated": 2,
+        "integrate_s": 76.1,
+        "tasks_s": 113.4
       },
       {
         "hour": "01",
         "state": "success",
-        "integrated": 2
+        "integrated": 2,
+        "integrate_s": 85.3,
+        "tasks_s": 123.3
       },
       {
         "hour": "02",
         "state": "success",
-        "integrated": 2
+        "integrated": 2,
+        "integrate_s": 87.5,
+        "tasks_s": 128.9
       },
       {
         "hour": "03",
         "state": "success",
-        "integrated": 2
+        "integrated": 2,
+        "integrate_s": 86.8,
+        "tasks_s": 126.5
       },
       {
         "hour": "04",
         "state": "success",
-        "integrated": 2
+        "integrated": 2,
+        "integrate_s": 89.4,
+        "tasks_s": 126.7
       },
       {
         "hour": "05",
         "state": "success",
-        "integrated": 2
+        "integrated": 2,
+        "integrate_s": 93.5,
+        "tasks_s": 129.9
       }
     ],
     "visits_stats_dynamic": [
@@ -198,12 +210,16 @@
         "hour": "00",
         "state": "success",
         "integrated": 0,
+        "integrate_s": 0,
+        "tasks_s": 107.7,
         "partitions": []
       },
       {
         "hour": "01",
         "state": "success",
         "integrated": 1,
+        "integrate_s": 49.4,
+        "tasks_s": 159.7,
         "partitions": [
           "00"
         ]
@@ -212,6 +228,8 @@
         "hour": "02",
         "state": "success",
         "integrated": 2,
+        "integrate_s": 90.7,
+        "tasks_s": 200.3,
         "partitions": [
           "00",
           "01"
@@ -221,6 +239,8 @@
         "hour": "03",
         "state": "success",
         "integrated": 3,
+        "integrate_s": 138.5,
+        "tasks_s": 253.6,
         "partitions": [
           "00",
           "01",
@@ -231,6 +251,8 @@
         "hour": "04",
         "state": "success",
         "integrated": 4,
+        "integrate_s": 109.7,
+        "tasks_s": 188.6,
         "partitions": [
           "00",
           "01",
@@ -242,6 +264,8 @@
         "hour": "05",
         "state": "success",
         "integrated": 1,
+        "integrate_s": 26.2,
+        "tasks_s": 92.2,
         "partitions": [
           "04"
         ]

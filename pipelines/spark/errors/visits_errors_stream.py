@@ -42,6 +42,9 @@ p.add_argument("--watermark", default="5 minutes", help="допустимая з
 p.add_argument("--trigger", default="5 seconds")
 p.add_argument("--idle-seconds", type=int, default=60, help="остановиться, если новых данных нет N секунд")
 p.add_argument("--max-dlq-ratio", type=float, default=0.2, help="доля брака в батче, при которой стоп")
+p.add_argument("--max-offsets", type=int, default=20000, help="maxOffsetsPerTrigger — предел размера батча")
+p.add_argument("--available-now", action="store_true",
+               help="замеры: вычитать всё накопленное батчами по --max-offsets и завершиться")
 args = p.parse_args()
 
 T = {n: f"{args.base}/{n}" for n in
@@ -64,7 +67,7 @@ value = F.col("value").cast("string")
 j = F.from_json(value, SCHEMA)
 parsed = (spark.readStream.format("kafka")
           .option("kafka.bootstrap.servers", KAFKA).option("subscribe", args.topic)
-          .option("startingOffsets", "earliest").option("maxOffsetsPerTrigger", 20000).load()
+          .option("startingOffsets", "earliest").option("maxOffsetsPerTrigger", args.max_offsets).load()
           .select(value.alias("value"),
                   F.col("partition").alias("kafka_partition"), F.col("offset").alias("kafka_offset"),
                   F.col("timestamp").alias("kafka_ts"),
@@ -105,7 +108,7 @@ def batch_watermark(batch_id: int) -> int:
 
 def append(df, name: str, batch_id: int, partitioned: bool = False) -> None:
     """Идемпотентная запись: при повторе того же батча Delta пропустит уже зафиксированную транзакцию."""
-    w = (df.write.format("delta").mode("append")
+    w = (df.write.format("delta").mode("append").option("mergeSchema", "true")
          .option("txnAppId", JOB["name"]).option("txnVersion", batch_id))
     (w.partitionBy("event_date", "event_hour") if partitioned else w).save(T[name])
 
@@ -116,11 +119,15 @@ def with_partition(df):
 
 
 def process(batch, batch_id: int) -> None:
+    # замеры по фазам: Spark ленив, время попадает в фазу, чьё действие (count/write) запускает вычисление
+    t = {"start": time.perf_counter()}
+    mark = lambda name: t.__setitem__(name, time.perf_counter())  # noqa: E731
     batch = batch.persist()
     total = batch.count()
     if total == 0:
         batch.unpersist()
         return
+    mark("read")
     wm_ms = batch_watermark(batch_id)
     watermark = F.lit(wm_ms / 1000).cast("timestamp")
 
@@ -128,6 +135,7 @@ def process(batch, batch_id: int) -> None:
     classified = batch.withColumn("dlq_reason", DLQ_REASON)
     dead = classified.where("dlq_reason IS NOT NULL")
     n_dead = dead.count()
+    mark("dead_letter")
     if total >= 100 and n_dead / total > args.max_dlq_ratio:
         raise RuntimeError(f"батч {batch_id}: брака {n_dead}/{total} — выше порога {args.max_dlq_ratio}, стоп")
 
@@ -137,6 +145,7 @@ def process(batch, batch_id: int) -> None:
     flags = {r["flag"]: r["count"] for r in
              valid.groupBy(F.coalesce("filter_flag", F.lit("passed")).alias("flag")).count().collect()}
     passed = valid.where("filter_flag IS NULL")
+    mark("filter")
 
     # 3. Late Data Detector
     late = passed.where(F.col("event_time") < watermark)
@@ -152,6 +161,7 @@ def process(batch, batch_id: int) -> None:
     unique = firsts.join(seen, "event_id", "left_anti")
     dup_in_batch = ranked.where("rn > 1").count()
     dup_across = firsts.join(seen, "event_id", "left_semi").count()
+    mark("dedup")
 
     meta = F.struct(F.lit(JOB["name"]).alias("job"), F.lit(JOB["version"]).alias("version"),
                     F.lit(batch_id).alias("batch_id"), F.current_timestamp().alias("processed_at"))
@@ -165,11 +175,7 @@ def process(batch, batch_id: int) -> None:
                                  "batch_id LONG, filter_flag STRING, rows LONG")
            .withColumn("processed_at", F.current_timestamp()), "filter_stats", batch_id)
     n_late, n_clean = late.count(), unique.count()
-    append(spark.createDataFrame([(batch_id, total, n_dead, total - n_dead - flags.get("passed", 0), n_late,
-                                   dup_in_batch, dup_across, n_clean, wm_ms)],
-                                 "batch_id LONG, total LONG, dead_letter LONG, filtered LONG, late LONG, "
-                                 "dup_in_batch LONG, dup_across LONG, clean LONG, watermark_ms LONG")
-           .withColumn("processed_at", F.current_timestamp()), "batch_metrics", batch_id)
+    mark("write")
 
     # состояние дедупликации: новые ключи (идемпотентно) и очистка ключей старше watermark
     state = DeltaTable.forPath(spark, T["dedup_state"])
@@ -177,23 +183,38 @@ def process(batch, batch_id: int) -> None:
      .whenNotMatchedInsert(values={"event_id": "n.event_id", "event_time": "n.event_time",
                                    "first_batch_id": F.lit(batch_id)}).execute())
     state.delete(F.col("event_time") < watermark)
+    mark("state")
 
     # DLQ в Kafka для мониторинга и повторной обработки (at-least-once: при повторе батча возможен дубль)
     (dead.select(F.concat_ws(":", "kafka_partition", "kafka_offset").alias("key"),
                  F.to_json(F.struct("value", "dlq_reason", "kafka_partition", "kafka_offset",
                                     F.lit(batch_id).alias("batch_id"))).alias("value"))
      .write.format("kafka").option("kafka.bootstrap.servers", KAFKA).option("topic", f"{args.topic}_dlq").save())
+    mark("kafka_dlq")
+    order = ["start", "read", "dead_letter", "filter", "dedup", "write", "state", "kafka_dlq"]
+    phases = {f"{b}_s": round(t[b] - t[a], 3) for a, b in zip(order, order[1:])}
+    state_keys = state.toDF().count()  # размер состояния дедупликации — после очистки, вне замеров
+    append(spark.createDataFrame([(batch_id, total, n_dead, total - n_dead - flags.get("passed", 0), n_late,
+                                   dup_in_batch, dup_across, n_clean, wm_ms, state_keys,
+                                   round(t["kafka_dlq"] - t["start"], 3), *phases.values())],
+                                 "batch_id LONG, total LONG, dead_letter LONG, filtered LONG, late LONG, "
+                                 "dup_in_batch LONG, dup_across LONG, clean LONG, watermark_ms LONG, "
+                                 "state_keys LONG, duration_s DOUBLE, " + ", ".join(f"{k} DOUBLE" for k in phases))
+           .withColumn("processed_at", F.current_timestamp()), "batch_metrics", batch_id)
     batch.unpersist()
     print(f"batch {batch_id}: total={total} dlq={n_dead} late={n_late} clean={n_clean} "
           f"dup={dup_in_batch + dup_across} wm={wm_ms}", flush=True)
 
 
-query = (parsed.writeStream.foreachBatch(process)
-         .option("checkpointLocation", CHECKPOINT)
-         .trigger(processingTime=args.trigger).start())
+started = time.perf_counter()
+writer = parsed.writeStream.foreachBatch(process).option("checkpointLocation", CHECKPOINT)
+query = (writer.trigger(availableNow=True) if args.available_now
+         else writer.trigger(processingTime=args.trigger)).start()
 
 # Без новых данных Spark батчи не запускает, поэтому «поток иссяк» определяем по времени
 last_data, seen_ids = time.time() + args.idle_seconds, set()  # фора на старт: генератор может запуститься позже
+if args.available_now:
+    query.awaitTermination()
 while query.isActive:
     time.sleep(2)
     for prog in query.recentProgress:
@@ -206,6 +227,13 @@ if query.exception():
     raise query.exception()
 
 m = spark.read.format("delta").load(T["batch_metrics"])
+elapsed = round(time.perf_counter() - started, 3)
 totals = m.agg(*[F.sum(c).alias(c) for c in ("total", "dead_letter", "filtered", "late", "dup_in_batch",
                                                "dup_across", "clean")]).first().asDict()
-emit({"pattern": "visits_errors_stream", "batches": m.count(), **totals})
+phase_cols = [c for c in m.columns if c.endswith("_s") and c != "duration_s"]
+perf = m.agg(F.avg("duration_s").alias("avg_batch_s"), F.max("state_keys").alias("max_state_keys"),
+             *[F.round(F.sum(c), 3).alias(c) for c in phase_cols]).first().asDict()
+emit({"pattern": "visits_errors_stream", "batches": m.count(), "elapsed_s": elapsed,
+      "rows_per_s": round(totals["total"] / elapsed, 1) if elapsed else None, **totals,
+      "avg_batch_s": round(perf.pop("avg_batch_s") or 0, 3), "max_state_keys": perf.pop("max_state_keys"),
+      "phases_s": perf})

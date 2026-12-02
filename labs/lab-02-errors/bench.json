@@ -1,0 +1,597 @@
+{
+  "setup": {
+    "batch": 20000,
+    "repeats": 3,
+    "batch_n": 50000,
+    "watermark": "5 minutes",
+    "spark": "local[2], driver 2g"
+  },
+  "topics": {
+    "25000": {
+      "topic": "bench_25000",
+      "run_id": "bench-25000",
+      "expected_late": 9
+    },
+    "50000": {
+      "topic": "bench_50000",
+      "run_id": "bench-50000",
+      "expected_late": 57
+    },
+    "100000": {
+      "topic": "bench_100000",
+      "run_id": "bench-100000",
+      "expected_late": 252
+    },
+    "200000": {
+      "topic": "bench_200000",
+      "run_id": "bench-200000",
+      "expected_late": 1036
+    }
+  },
+  "volume": [
+    {
+      "n": 25000,
+      "batch": 20000,
+      "repeats": 3,
+      "median_s": 37.322,
+      "min_s": 37.286,
+      "max_s": 44.645,
+      "rows_per_s": 669.8,
+      "avg_batch_s": 16.471,
+      "max_state_keys": 16628,
+      "phases_s": {
+        "read_s": 3.326,
+        "dead_letter_s": 0.316,
+        "filter_s": 0.948,
+        "dedup_s": 5.663,
+        "write_s": 13.473,
+        "state_s": 8.964,
+        "kafka_dlq_s": 0.372
+      },
+      "runs": [
+        {
+          "n": 25000,
+          "batch": 20000,
+          "base": "s3a://lake/errors_bench/v25000_r0_1796219462",
+          "pattern": "visits_errors_stream",
+          "batches": 2,
+          "elapsed_s": 37.286,
+          "rows_per_s": 670.5,
+          "total": 25000,
+          "dead_letter": 126,
+          "filtered": 3952,
+          "late": 2,
+          "dup_in_batch": 189,
+          "dup_across": 2,
+          "clean": 20729,
+          "avg_batch_s": 16.471,
+          "max_state_keys": 16628,
+          "phases_s": {
+            "read_s": 3.305,
+            "dead_letter_s": 0.32,
+            "filter_s": 0.847,
+            "dedup_s": 5.663,
+            "write_s": 13.473,
+            "state_s": 8.964,
+            "kafka_dlq_s": 0.372
+          }
+        },
+        {
+          "n": 25000,
+          "batch": 20000,
+          "base": "s3a://lake/errors_bench/v25000_r1_1796219515",
+          "pattern": "visits_errors_stream",
+          "batches": 2,
+          "elapsed_s": 37.322,
+          "rows_per_s": 669.8,
+          "total": 25000,
+          "dead_letter": 126,
+          "filtered": 3952,
+          "late": 2,
+          "dup_in_batch": 189,
+          "dup_across": 2,
+          "clean": 20729,
+          "avg_batch_s": 16.394,
+          "max_state_keys": 16628,
+          "phases_s": {
+            "read_s": 3.909,
+            "dead_letter_s": 0.301,
+            "filter_s": 0.948,
+            "dedup_s": 5.148,
+            "write_s": 13.31,
+            "state_s": 8.912,
+            "kafka_dlq_s": 0.262
+          }
+        },
+        {
+          "n": 25000,
+          "batch": 20000,
+          "base": "s3a://lake/errors_bench/v25000_r2_1796219570",
+          "pattern": "visits_errors_stream",
+          "batches": 2,
+          "elapsed_s": 44.645,
+          "rows_per_s": 560.0,
+          "total": 25000,
+          "dead_letter": 126,
+          "filtered": 3952,
+          "late": 2,
+          "dup_in_batch": 189,
+          "dup_across": 2,
+          "clean": 20729,
+          "avg_batch_s": 19.8,
+          "max_state_keys": 16628,
+          "phases_s": {
+            "read_s": 3.326,
+            "dead_letter_s": 0.316,
+            "filter_s": 1.078,
+            "dedup_s": 6.755,
+            "write_s": 16.57,
+            "state_s": 11.148,
+            "kafka_dlq_s": 0.409
+          }
+        }
+      ]
+    },
+    {
+      "n": 50000,
+      "batch": 20000,
+      "repeats": 3,
+      "median_s": 71.269,
+      "min_s": 67.414,
+      "max_s": 73.671,
+      "rows_per_s": 701.6,
+      "avg_batch_s": 20.97,
+      "max_state_keys": 17958,
+      "phases_s": {
+        "read_s": 5.215,
+        "dead_letter_s": 0.492,
+        "filter_s": 1.521,
+        "dedup_s": 9.151,
+        "write_s": 28.836,
+        "state_s": 16.61,
+        "kafka_dlq_s": 0.49
+      },
+      "runs": [
+        {
+          "n": 50000,
+          "batch": 20000,
+          "base": "s3a://lake/errors_bench/v50000_r0_1796223779",
+          "pattern": "visits_errors_stream",
+          "batches": 3,
+          "elapsed_s": 71.269,
+          "rows_per_s": 701.6,
+          "total": 50000,
+          "dead_letter": 259,
+          "filtered": 8395,
+          "late": 47,
+          "dup_in_batch": 379,
+          "dup_across": 3,
+          "clean": 40917,
+          "avg_batch_s": 20.97,
+          "max_state_keys": 17958,
+          "phases_s": {
+            "read_s": 5.63,
+            "dead_letter_s": 0.492,
+            "filter_s": 1.702,
+            "dedup_s": 9.151,
+            "write_s": 28.836,
+            "state_s": 16.61,
+            "kafka_dlq_s": 0.49
+          }
+        },
+        {
+          "n": 50000,
+          "batch": 20000,
+          "base": "s3a://lake/errors_bench/v50000_r1_1796223870",
+          "pattern": "visits_errors_stream",
+          "batches": 3,
+          "elapsed_s": 67.414,
+          "rows_per_s": 741.7,
+          "total": 50000,
+          "dead_letter": 259,
+          "filtered": 8395,
+          "late": 47,
+          "dup_in_batch": 379,
+          "dup_across": 3,
+          "clean": 40917,
+          "avg_batch_s": 19.383,
+          "max_state_keys": 17958,
+          "phases_s": {
+            "read_s": 5.174,
+            "dead_letter_s": 0.52,
+            "filter_s": 1.497,
+            "dedup_s": 8.042,
+            "write_s": 27.603,
+            "state_s": 14.89,
+            "kafka_dlq_s": 0.423
+          }
+        },
+        {
+          "n": 50000,
+          "batch": 20000,
+          "base": "s3a://lake/errors_bench/v50000_r2_1796223960",
+          "pattern": "visits_errors_stream",
+          "batches": 3,
+          "elapsed_s": 73.671,
+          "rows_per_s": 678.7,
+          "total": 50000,
+          "dead_letter": 259,
+          "filtered": 8395,
+          "late": 47,
+          "dup_in_batch": 379,
+          "dup_across": 3,
+          "clean": 40917,
+          "avg_batch_s": 21.608,
+          "max_state_keys": 17958,
+          "phases_s": {
+            "read_s": 5.215,
+            "dead_letter_s": 0.471,
+            "filter_s": 1.521,
+            "dedup_s": 9.523,
+            "write_s": 29.447,
+            "state_s": 17.765,
+            "kafka_dlq_s": 0.882
+          }
+        }
+      ]
+    },
+    {
+      "n": 100000,
+      "batch": 20000,
+      "repeats": 3,
+      "median_s": 124.127,
+      "min_s": 115.068,
+      "max_s": 128.195,
+      "rows_per_s": 805.6,
+      "avg_batch_s": 17.906,
+      "max_state_keys": 18568,
+      "phases_s": {
+        "read_s": 6.674,
+        "dead_letter_s": 0.655,
+        "filter_s": 2.349,
+        "dedup_s": 11.072,
+        "write_s": 52.133,
+        "state_s": 30.746,
+        "kafka_dlq_s": 0.942
+      },
+      "runs": [
+        {
+          "n": 100000,
+          "batch": 20000,
+          "base": "s3a://lake/errors_bench/v100000_r0_1796222599",
+          "pattern": "visits_errors_stream",
+          "batches": 6,
+          "elapsed_s": 128.195,
+          "rows_per_s": 780.1,
+          "total": 100000,
+          "dead_letter": 508,
+          "filtered": 16801,
+          "late": 232,
+          "dup_in_batch": 768,
+          "dup_across": 13,
+          "clean": 81678,
+          "avg_batch_s": 18.468,
+          "max_state_keys": 18568,
+          "phases_s": {
+            "read_s": 7.036,
+            "dead_letter_s": 0.702,
+            "filter_s": 2.35,
+            "dedup_s": 11.072,
+            "write_s": 57.945,
+            "state_s": 30.746,
+            "kafka_dlq_s": 0.955
+          }
+        },
+        {
+          "n": 100000,
+          "batch": 20000,
+          "base": "s3a://lake/errors_bench/v100000_r1_1796222747",
+          "pattern": "visits_errors_stream",
+          "batches": 6,
+          "elapsed_s": 124.127,
+          "rows_per_s": 805.6,
+          "total": 100000,
+          "dead_letter": 508,
+          "filtered": 16801,
+          "late": 232,
+          "dup_in_batch": 768,
+          "dup_across": 13,
+          "clean": 81678,
+          "avg_batch_s": 17.906,
+          "max_state_keys": 18568,
+          "phases_s": {
+            "read_s": 6.598,
+            "dead_letter_s": 0.645,
+            "filter_s": 2.349,
+            "dedup_s": 12.069,
+            "write_s": 52.133,
+            "state_s": 32.705,
+            "kafka_dlq_s": 0.935
+          }
+        },
+        {
+          "n": 100000,
+          "batch": 20000,
+          "base": "s3a://lake/errors_bench/v100000_r2_1796222890",
+          "pattern": "visits_errors_stream",
+          "batches": 6,
+          "elapsed_s": 115.068,
+          "rows_per_s": 869.1,
+          "total": 100000,
+          "dead_letter": 508,
+          "filtered": 16801,
+          "late": 232,
+          "dup_in_batch": 768,
+          "dup_across": 13,
+          "clean": 81678,
+          "avg_batch_s": 16.585,
+          "max_state_keys": 18568,
+          "phases_s": {
+            "read_s": 6.674,
+            "dead_letter_s": 0.655,
+            "filter_s": 2.16,
+            "dedup_s": 9.571,
+            "write_s": 51.977,
+            "state_s": 27.53,
+            "kafka_dlq_s": 0.942
+          }
+        }
+      ]
+    },
+    {
+      "n": 200000,
+      "batch": 20000,
+      "repeats": 3,
+      "median_s": 225.782,
+      "min_s": 224.187,
+      "max_s": 228.217,
+      "rows_per_s": 885.8,
+      "avg_batch_s": 17.58,
+      "max_state_keys": 18694,
+      "phases_s": {
+        "read_s": 9.912,
+        "dead_letter_s": 1.09,
+        "filter_s": 3.63,
+        "dedup_s": 17.437,
+        "write_s": 105.874,
+        "state_s": 52.242,
+        "kafka_dlq_s": 1.275
+      },
+      "runs": [
+        {
+          "n": 200000,
+          "batch": 20000,
+          "base": "s3a://lake/errors_bench/v200000_r0_1796223024",
+          "pattern": "visits_errors_stream",
+          "batches": 11,
+          "elapsed_s": 225.782,
+          "rows_per_s": 885.8,
+          "total": 200000,
+          "dead_letter": 1008,
+          "filtered": 31276,
+          "late": 1340,
+          "dup_in_batch": 1530,
+          "dup_across": 17,
+          "clean": 164829,
+          "avg_batch_s": 17.58,
+          "max_state_keys": 18694,
+          "phases_s": {
+            "read_s": 9.912,
+            "dead_letter_s": 1.09,
+            "filter_s": 3.63,
+            "dedup_s": 16.852,
+            "write_s": 105.043,
+            "state_s": 55.289,
+            "kafka_dlq_s": 1.569
+          }
+        },
+        {
+          "n": 200000,
+          "batch": 20000,
+          "base": "s3a://lake/errors_bench/v200000_r1_1796223270",
+          "pattern": "visits_errors_stream",
+          "batches": 11,
+          "elapsed_s": 224.187,
+          "rows_per_s": 892.1,
+          "total": 200000,
+          "dead_letter": 1008,
+          "filtered": 31276,
+          "late": 1340,
+          "dup_in_batch": 1530,
+          "dup_across": 17,
+          "clean": 164829,
+          "avg_batch_s": 17.32,
+          "max_state_keys": 18694,
+          "phases_s": {
+            "read_s": 9.832,
+            "dead_letter_s": 1.064,
+            "filter_s": 3.187,
+            "dedup_s": 17.437,
+            "write_s": 105.967,
+            "state_s": 51.76,
+            "kafka_dlq_s": 1.275
+          }
+        },
+        {
+          "n": 200000,
+          "batch": 20000,
+          "base": "s3a://lake/errors_bench/v200000_r2_1796223511",
+          "pattern": "visits_errors_stream",
+          "batches": 11,
+          "elapsed_s": 228.217,
+          "rows_per_s": 876.4,
+          "total": 200000,
+          "dead_letter": 1008,
+          "filtered": 31276,
+          "late": 1340,
+          "dup_in_batch": 1530,
+          "dup_across": 17,
+          "clean": 164829,
+          "avg_batch_s": 17.681,
+          "max_state_keys": 18694,
+          "phases_s": {
+            "read_s": 10.859,
+            "dead_letter_s": 1.172,
+            "filter_s": 4.583,
+            "dedup_s": 18.593,
+            "write_s": 105.874,
+            "state_s": 52.242,
+            "kafka_dlq_s": 1.167
+          }
+        }
+      ]
+    }
+  ],
+  "batch_size": [
+    {
+      "n": 50000,
+      "batch": 2500,
+      "repeats": 1,
+      "median_s": 406.183,
+      "min_s": 406.183,
+      "max_s": 406.183,
+      "rows_per_s": 123.1,
+      "avg_batch_s": 16.301,
+      "max_state_keys": 4385,
+      "phases_s": {
+        "read_s": 6.972,
+        "dead_letter_s": 1.9,
+        "filter_s": 5.416,
+        "dedup_s": 26.69,
+        "write_s": 196.398,
+        "state_s": 102.971,
+        "kafka_dlq_s": 1.978
+      },
+      "late_caught": 59,
+      "late_expected": 57,
+      "late_accepted_as_ontime": -2,
+      "runs": [
+        {
+          "base": "s3a://lake/errors_bench/b2500_1796221558",
+          "batches": 21,
+          "restored": "из checkpoint/commits"
+        }
+      ]
+    },
+    {
+      "n": 50000,
+      "batch": 5000,
+      "repeats": 1,
+      "median_s": 230.466,
+      "min_s": 230.466,
+      "max_s": 230.466,
+      "rows_per_s": 217.0,
+      "avg_batch_s": 17.457,
+      "max_state_keys": 6060,
+      "phases_s": {
+        "read_s": 5.112,
+        "dead_letter_s": 1.122,
+        "filter_s": 3.148,
+        "dedup_s": 16.039,
+        "write_s": 107.98,
+        "state_s": 57.325,
+        "kafka_dlq_s": 1.308
+      },
+      "late_caught": 59,
+      "late_expected": 57,
+      "late_accepted_as_ontime": -2,
+      "runs": [
+        {
+          "base": "s3a://lake/errors_bench/b5000_1796221985",
+          "batches": 11,
+          "restored": "из checkpoint/commits"
+        }
+      ]
+    },
+    {
+      "n": 50000,
+      "batch": 10000,
+      "repeats": 1,
+      "median_s": 142.031,
+      "min_s": 142.031,
+      "max_s": 142.031,
+      "rows_per_s": 352.0,
+      "avg_batch_s": 20.456,
+      "max_state_keys": 9860,
+      "phases_s": {
+        "read_s": 5.81,
+        "dead_letter_s": 0.921,
+        "filter_s": 3.24,
+        "dedup_s": 15.173,
+        "write_s": 60.741,
+        "state_s": 35.916,
+        "kafka_dlq_s": 0.936
+      },
+      "late_caught": 59,
+      "late_expected": 57,
+      "late_accepted_as_ontime": -2,
+      "runs": [
+        {
+          "base": "s3a://lake/errors_bench/b10000_1796222235",
+          "batches": 6,
+          "restored": "из checkpoint/commits"
+        }
+      ]
+    },
+    {
+      "n": 50000,
+      "batch": 25000,
+      "repeats": 1,
+      "median_s": 70.692,
+      "min_s": 70.692,
+      "max_s": 70.692,
+      "rows_per_s": 707.3,
+      "avg_batch_s": 20.343,
+      "max_state_keys": 21695,
+      "phases_s": {
+        "read_s": 5.8,
+        "dead_letter_s": 0.629,
+        "filter_s": 1.652,
+        "dedup_s": 7.978,
+        "write_s": 27.628,
+        "state_s": 16.445,
+        "kafka_dlq_s": 0.897
+      },
+      "late_caught": 33,
+      "late_expected": 57,
+      "late_accepted_as_ontime": 24,
+      "runs": [
+        {
+          "base": "s3a://lake/errors_bench/b25000_1796222399",
+          "batches": 3,
+          "restored": "из checkpoint/commits"
+        }
+      ]
+    },
+    {
+      "n": 50000,
+      "batch": 50000,
+      "repeats": 1,
+      "median_s": 34.678,
+      "min_s": 34.678,
+      "max_s": 34.678,
+      "rows_per_s": 1441.8,
+      "avg_batch_s": 31.478,
+      "max_state_keys": 40964,
+      "phases_s": {
+        "read_s": 7.319,
+        "dead_letter_s": 0.349,
+        "filter_s": 1.235,
+        "dedup_s": 7.013,
+        "write_s": 7.964,
+        "state_s": 7.265,
+        "kafka_dlq_s": 0.333
+      },
+      "late_caught": 0,
+      "late_expected": 57,
+      "late_accepted_as_ontime": 57,
+      "runs": [
+        {
+          "base": "s3a://lake/errors_bench/b50000_1796222489",
+          "batches": 1,
+          "restored": "из checkpoint/commits"
+        }
+      ]
+    }
+  ]
+}
