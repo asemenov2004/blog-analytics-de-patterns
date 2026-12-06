@@ -71,7 +71,7 @@ parsed = (spark.readStream.format("kafka")
           .select(value.alias("value"),
                   F.col("partition").alias("kafka_partition"), F.col("offset").alias("kafka_offset"),
                   F.col("timestamp").alias("kafka_ts"),
-                  F.from_json(value, "MAP<STRING,STRING>").isNotNull().alias("json_ok"),  # NULL — битый JSON
+                  F.from_json(value, "MAP<STRING,STRING>").isNotNull().alias("json_ok"),  # NULL, если JSON битый
                   j.event_id.alias("event_id"), j.event_time.alias("event_time_raw"),
                   j.event_time.cast("timestamp").alias("event_time"),
                   j.user_id.cast("long").alias("user_id"), j.article_id.cast("long").alias("article_id"),
