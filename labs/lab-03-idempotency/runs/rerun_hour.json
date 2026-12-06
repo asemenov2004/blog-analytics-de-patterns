@@ -1,0 +1,504 @@
+{
+  "dwh": [
+    {
+      "day": "2026-12-01",
+      "hour": 0,
+      "rows": 4991,
+      "visits": 31027
+    },
+    {
+      "day": "2026-12-01",
+      "hour": 1,
+      "rows": 4986,
+      "visits": 32217
+    },
+    {
+      "day": "2026-12-01",
+      "hour": 2,
+      "rows": 9988,
+      "visits": 66346
+    },
+    {
+      "day": "2026-12-01",
+      "hour": 3,
+      "rows": 4993,
+      "visits": 32555
+    },
+    {
+      "day": "2026-12-02",
+      "hour": 0,
+      "rows": 4992,
+      "visits": 32525
+    },
+    {
+      "day": "2026-12-02",
+      "hour": 1,
+      "rows": 4995,
+      "visits": 32351
+    },
+    {
+      "day": "2026-12-02",
+      "hour": 2,
+      "rows": 4995,
+      "visits": 32339
+    },
+    {
+      "day": "2026-12-02",
+      "hour": 3,
+      "rows": 4990,
+      "visits": 32937
+    }
+  ],
+  "audit": [
+    {
+      "table": "dwh.article_visits_d20261201",
+      "hour": 0,
+      "loads": 2
+    },
+    {
+      "table": "dwh.article_visits_d20261201",
+      "hour": 1,
+      "loads": 2
+    },
+    {
+      "table": "dwh.article_visits_d20261201",
+      "hour": 2,
+      "loads": 3
+    },
+    {
+      "table": "dwh.article_visits_d20261201",
+      "hour": 3,
+      "loads": 2
+    },
+    {
+      "table": "dwh.article_visits_d20261202",
+      "hour": 0,
+      "loads": 1
+    },
+    {
+      "table": "dwh.article_visits_d20261202",
+      "hour": 1,
+      "loads": 1
+    },
+    {
+      "table": "dwh.article_visits_d20261202",
+      "hour": 2,
+      "loads": 1
+    },
+    {
+      "table": "dwh.article_visits_d20261202",
+      "hour": 3,
+      "loads": 1
+    }
+  ],
+  "runs": [
+    {
+      "logical_date": "2026-12-01T00:00:00Z",
+      "state": "success",
+      "conf": {},
+      "silver": {
+        "pattern": "data_overwrite",
+        "partition": "date=2026-12-01/hour=00",
+        "mode": "overwrite",
+        "input_bytes": 10827519,
+        "version_before": 7,
+        "version_after": 8,
+        "operation": "WRITE",
+        "silver_rows": 31027,
+        "files_in_log": 2,
+        "parquet_on_s3": 4,
+        "orphan_files": 2,
+        "failed": null,
+        "write_silver_s": 7.77,
+        "staging": "s3a://staging/lab03/article_hourly/date=2026-12-01/hour=00",
+        "staging_rows": 4991,
+        "write_staging_s": 1.346
+      },
+      "load": {
+        "hour": 0,
+        "rows": 4991,
+        "table": "dwh.article_visits_d20261201",
+        "autocommit": false
+      },
+      "tasks": {
+        "prepare_day_table": {
+          "state": "success",
+          "duration": 0.521348
+        },
+        "day_table_ready": {
+          "state": "skipped",
+          "duration": null
+        },
+        "load_dwh": {
+          "state": "success",
+          "duration": 0.805863
+        },
+        "route_by_hour": {
+          "state": "success",
+          "duration": 0.396201
+        },
+        "silver_overwrite": {
+          "state": "success",
+          "duration": 22.988379
+        }
+      }
+    },
+    {
+      "logical_date": "2026-12-01T01:00:00Z",
+      "state": "success",
+      "conf": {},
+      "silver": {
+        "pattern": "data_overwrite",
+        "partition": "date=2026-12-01/hour=01",
+        "mode": "overwrite",
+        "input_bytes": 11241067,
+        "version_before": 8,
+        "version_after": 9,
+        "operation": "WRITE",
+        "silver_rows": 32217,
+        "files_in_log": 2,
+        "parquet_on_s3": 4,
+        "orphan_files": 2,
+        "failed": null,
+        "write_silver_s": 9.042,
+        "staging": "s3a://staging/lab03/article_hourly/date=2026-12-01/hour=01",
+        "staging_rows": 4986,
+        "write_staging_s": 1.52
+      },
+      "load": {
+        "hour": 1,
+        "rows": 4986,
+        "table": "dwh.article_visits_d20261201",
+        "autocommit": false
+      },
+      "tasks": {
+        "silver_overwrite": {
+          "state": "success",
+          "duration": 24.644832
+        },
+        "prepare_day_table": {
+          "state": "skipped",
+          "duration": null
+        },
+        "route_by_hour": {
+          "state": "success",
+          "duration": 0.441962
+        },
+        "day_table_ready": {
+          "state": "success",
+          "duration": 0.0
+        },
+        "load_dwh": {
+          "state": "success",
+          "duration": 0.781653
+        }
+      }
+    },
+    {
+      "logical_date": "2026-12-01T02:00:00Z",
+      "state": "success",
+      "conf": {},
+      "silver": {
+        "pattern": "data_overwrite",
+        "partition": "date=2026-12-01/hour=02",
+        "mode": "overwrite",
+        "input_bytes": 11578125,
+        "version_before": 11,
+        "version_after": 12,
+        "operation": "WRITE",
+        "silver_rows": 33173,
+        "files_in_log": 2,
+        "parquet_on_s3": 6,
+        "orphan_files": 4,
+        "failed": null,
+        "write_silver_s": 9.075,
+        "staging": "s3a://staging/lab03/article_hourly/date=2026-12-01/hour=02",
+        "staging_rows": 4994,
+        "write_staging_s": 1.473
+      },
+      "load": {
+        "hour": 2,
+        "rows": 4994,
+        "table": "dwh.article_visits_d20261201",
+        "autocommit": false
+      },
+      "tasks": {
+        "route_by_hour": {
+          "state": "success",
+          "duration": 0.419681
+        },
+        "silver_overwrite": {
+          "state": "success",
+          "duration": 24.413515
+        },
+        "prepare_day_table": {
+          "state": "skipped",
+          "duration": null
+        },
+        "day_table_ready": {
+          "state": "success",
+          "duration": 0.0
+        },
+        "load_dwh": {
+          "state": "success",
+          "duration": 0.735898
+        }
+      }
+    },
+    {
+      "logical_date": "2026-12-01T03:00:00Z",
+      "state": "success",
+      "conf": {},
+      "silver": {
+        "pattern": "data_overwrite",
+        "partition": "date=2026-12-01/hour=03",
+        "mode": "overwrite",
+        "input_bytes": 11365060,
+        "version_before": 10,
+        "version_after": 11,
+        "operation": "WRITE",
+        "silver_rows": 32555,
+        "files_in_log": 2,
+        "parquet_on_s3": 4,
+        "orphan_files": 2,
+        "failed": null,
+        "write_silver_s": 8.024,
+        "staging": "s3a://staging/lab03/article_hourly/date=2026-12-01/hour=03",
+        "staging_rows": 4993,
+        "write_staging_s": 1.506
+      },
+      "load": {
+        "hour": 3,
+        "rows": 4993,
+        "table": "dwh.article_visits_d20261201",
+        "autocommit": false
+      },
+      "tasks": {
+        "silver_overwrite": {
+          "state": "success",
+          "duration": 23.464696
+        },
+        "prepare_day_table": {
+          "state": "skipped",
+          "duration": null
+        },
+        "route_by_hour": {
+          "state": "success",
+          "duration": 0.40453
+        },
+        "day_table_ready": {
+          "state": "success",
+          "duration": 0.0
+        },
+        "load_dwh": {
+          "state": "success",
+          "duration": 0.831362
+        }
+      }
+    },
+    {
+      "logical_date": "2026-12-02T00:00:00Z",
+      "state": "success",
+      "conf": {},
+      "silver": {
+        "pattern": "data_overwrite",
+        "partition": "date=2026-12-02/hour=00",
+        "mode": "overwrite",
+        "input_bytes": 11357303,
+        "version_before": 3,
+        "version_after": 4,
+        "operation": "WRITE",
+        "silver_rows": 32525,
+        "files_in_log": 2,
+        "parquet_on_s3": 2,
+        "orphan_files": 0,
+        "failed": null,
+        "write_silver_s": 9.308,
+        "staging": "s3a://staging/lab03/article_hourly/date=2026-12-02/hour=00",
+        "staging_rows": 4992,
+        "write_staging_s": 1.244
+      },
+      "load": {
+        "hour": 0,
+        "rows": 4992,
+        "table": "dwh.article_visits_d20261202",
+        "autocommit": false
+      },
+      "tasks": {
+        "silver_overwrite": {
+          "state": "success",
+          "duration": 30.464779
+        },
+        "day_table_ready": {
+          "state": "skipped",
+          "duration": null
+        },
+        "prepare_day_table": {
+          "state": "success",
+          "duration": 0.511612
+        },
+        "route_by_hour": {
+          "state": "success",
+          "duration": 0.438911
+        },
+        "load_dwh": {
+          "state": "success",
+          "duration": 0.767243
+        }
+      }
+    },
+    {
+      "logical_date": "2026-12-02T01:00:00Z",
+      "state": "success",
+      "conf": {},
+      "silver": {
+        "pattern": "data_overwrite",
+        "partition": "date=2026-12-02/hour=01",
+        "mode": "overwrite",
+        "input_bytes": 11277335,
+        "version_before": 4,
+        "version_after": 5,
+        "operation": "WRITE",
+        "silver_rows": 32351,
+        "files_in_log": 2,
+        "parquet_on_s3": 2,
+        "orphan_files": 0,
+        "failed": null,
+        "write_silver_s": 8.115,
+        "staging": "s3a://staging/lab03/article_hourly/date=2026-12-02/hour=01",
+        "staging_rows": 4995,
+        "write_staging_s": 1.267
+      },
+      "load": {
+        "hour": 1,
+        "rows": 4995,
+        "table": "dwh.article_visits_d20261202",
+        "autocommit": false
+      },
+      "tasks": {
+        "silver_overwrite": {
+          "state": "success",
+          "duration": 22.766576
+        },
+        "day_table_ready": {
+          "state": "success",
+          "duration": 0.0
+        },
+        "prepare_day_table": {
+          "state": "skipped",
+          "duration": null
+        },
+        "route_by_hour": {
+          "state": "success",
+          "duration": 0.454456
+        },
+        "load_dwh": {
+          "state": "success",
+          "duration": 0.815115
+        }
+      }
+    },
+    {
+      "logical_date": "2026-12-02T02:00:00Z",
+      "state": "success",
+      "conf": {},
+      "silver": {
+        "pattern": "data_overwrite",
+        "partition": "date=2026-12-02/hour=02",
+        "mode": "overwrite",
+        "input_bytes": 11295590,
+        "version_before": 5,
+        "version_after": 6,
+        "operation": "WRITE",
+        "silver_rows": 32339,
+        "files_in_log": 2,
+        "parquet_on_s3": 2,
+        "orphan_files": 0,
+        "failed": null,
+        "write_silver_s": 8.622,
+        "staging": "s3a://staging/lab03/article_hourly/date=2026-12-02/hour=02",
+        "staging_rows": 4995,
+        "write_staging_s": 1.336
+      },
+      "load": {
+        "hour": 2,
+        "rows": 4995,
+        "table": "dwh.article_visits_d20261202",
+        "autocommit": false
+      },
+      "tasks": {
+        "silver_overwrite": {
+          "state": "success",
+          "duration": 23.639563
+        },
+        "day_table_ready": {
+          "state": "success",
+          "duration": 0.0
+        },
+        "prepare_day_table": {
+          "state": "skipped",
+          "duration": null
+        },
+        "route_by_hour": {
+          "state": "success",
+          "duration": 0.392015
+        },
+        "load_dwh": {
+          "state": "success",
+          "duration": 0.699624
+        }
+      }
+    },
+    {
+      "logical_date": "2026-12-02T03:00:00Z",
+      "state": "success",
+      "conf": {},
+      "silver": {
+        "pattern": "data_overwrite",
+        "partition": "date=2026-12-02/hour=03",
+        "mode": "overwrite",
+        "input_bytes": 11487944,
+        "version_before": 6,
+        "version_after": 7,
+        "operation": "WRITE",
+        "silver_rows": 32937,
+        "files_in_log": 2,
+        "parquet_on_s3": 2,
+        "orphan_files": 0,
+        "failed": null,
+        "write_silver_s": 8.681,
+        "staging": "s3a://staging/lab03/article_hourly/date=2026-12-02/hour=03",
+        "staging_rows": 4990,
+        "write_staging_s": 1.162
+      },
+      "load": {
+        "hour": 3,
+        "rows": 4990,
+        "table": "dwh.article_visits_d20261202",
+        "autocommit": false
+      },
+      "tasks": {
+        "silver_overwrite": {
+          "state": "success",
+          "duration": 23.267009
+        },
+        "day_table_ready": {
+          "state": "success",
+          "duration": 0.0
+        },
+        "prepare_day_table": {
+          "state": "skipped",
+          "duration": null
+        },
+        "route_by_hour": {
+          "state": "success",
+          "duration": 0.40692
+        },
+        "load_dwh": {
+          "state": "success",
+          "duration": 0.657425
+        }
+      }
+    }
+  ]
+}

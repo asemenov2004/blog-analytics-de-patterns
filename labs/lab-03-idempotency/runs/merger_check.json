@@ -1,0 +1,42 @@
+{
+  "after_run_4": {
+    "path": "s3a://lake/lab03_merger/users",
+    "version": 5,
+    "truth": "lab03_truth.users_1556",
+    "rows": 10340,
+    "truth_rows": 10340,
+    "extra": 0,
+    "missing": 0,
+    "different": 0
+  },
+  "after_rerun_2": {
+    "path": "s3a://lake/lab03_merger/users",
+    "version": 6,
+    "truth": "lab03_truth.users_1552",
+    "rows": 10340,
+    "truth_rows": 10239,
+    "extra": 116,
+    "missing": 15,
+    "different": 157
+  },
+  "after_rerun_3": {
+    "path": "s3a://lake/lab03_merger/users",
+    "version": 7,
+    "truth": "lab03_truth.users_1554",
+    "rows": 10340,
+    "truth_rows": 10287,
+    "extra": 61,
+    "missing": 8,
+    "different": 72
+  },
+  "after_rerun_4": {
+    "path": "s3a://lake/lab03_merger/users",
+    "version": 8,
+    "truth": "lab03_truth.users_1556",
+    "rows": 10340,
+    "truth_rows": 10340,
+    "extra": 0,
+    "missing": 0,
+    "different": 0
+  }
+}

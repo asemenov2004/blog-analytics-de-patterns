@@ -1,0 +1,1 @@
+{"pattern": "transactional_writer", "partition": "date=2026-12-01/hour=03", "mode": "overwrite", "input_bytes": 11365060, "version_before": 22, "version_after": 22, "operation": "WRITE", "silver_rows": 32555, "files_in_log": 2, "parquet_on_s3": 9, "orphan_files": 7, "failed": "сбой задачи записи (--fail-task)", "write_silver_s": 8.316}

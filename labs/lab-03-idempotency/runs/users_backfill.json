@@ -1,0 +1,110 @@
+[
+  {
+    "logical_date": "2026-12-06T15:50:00Z",
+    "state": "success",
+    "result": {
+      "pattern": "stateful",
+      "execution_time": "2026-12-06T15:50:00+00:00",
+      "until": "2026-12-06T15:52:00+00:00",
+      "restore": "truncate + snapshot",
+      "since": "2026-12-06T15:49:03.838098",
+      "cdc_events": 155,
+      "cdc_by_op": {
+        "c": 67,
+        "u": 80,
+        "d": 8
+      },
+      "merge_version": 2,
+      "merge_metrics": {
+        "numTargetRowsInserted": "67",
+        "numTargetRowsUpdated": "80",
+        "numTargetRowsDeleted": "8"
+      },
+      "rows": 10193,
+      "restore_s": 10.353,
+      "merge_s": 5.908,
+      "record_s": 1.431
+    }
+  },
+  {
+    "logical_date": "2026-12-06T15:52:00Z",
+    "state": "success",
+    "result": {
+      "pattern": "stateful",
+      "execution_time": "2026-12-06T15:52:00+00:00",
+      "until": "2026-12-06T15:54:00+00:00",
+      "restore": "restore 5 -> 2",
+      "since": "2026-12-06T15:52:00+00:00",
+      "cdc_events": 150,
+      "cdc_by_op": {
+        "c": 56,
+        "u": 84,
+        "d": 10
+      },
+      "merge_version": 7,
+      "merge_metrics": {
+        "numTargetRowsInserted": "56",
+        "numTargetRowsUpdated": "84",
+        "numTargetRowsDeleted": "10"
+      },
+      "rows": 10239,
+      "restore_s": 20.788,
+      "merge_s": 6.597,
+      "record_s": 2.315
+    }
+  },
+  {
+    "logical_date": "2026-12-06T15:54:00Z",
+    "state": "success",
+    "result": {
+      "pattern": "stateful",
+      "execution_time": "2026-12-06T15:54:00+00:00",
+      "until": "2026-12-06T15:56:00+00:00",
+      "restore": "none",
+      "since": "2026-12-06T15:54:00+00:00",
+      "cdc_events": 151,
+      "cdc_by_op": {
+        "c": 55,
+        "u": 89,
+        "d": 7
+      },
+      "merge_version": 8,
+      "merge_metrics": {
+        "numTargetRowsInserted": "55",
+        "numTargetRowsUpdated": "88",
+        "numTargetRowsDeleted": "7"
+      },
+      "rows": 10287,
+      "restore_s": 7.897,
+      "merge_s": 8.179,
+      "record_s": 2.531
+    }
+  },
+  {
+    "logical_date": "2026-12-06T15:56:00Z",
+    "state": "success",
+    "result": {
+      "pattern": "stateful",
+      "execution_time": "2026-12-06T15:56:00+00:00",
+      "until": "2026-12-06T15:58:00+00:00",
+      "restore": "none",
+      "since": "2026-12-06T15:56:00+00:00",
+      "cdc_events": 145,
+      "cdc_by_op": {
+        "c": 61,
+        "u": 76,
+        "d": 8
+      },
+      "merge_version": 9,
+      "merge_metrics": {
+        "numTargetRowsInserted": "61",
+        "numTargetRowsUpdated": "75",
+        "numTargetRowsDeleted": "8"
+      },
+      "rows": 10340,
+      "restore_s": 7.806,
+      "merge_s": 8.56,
+      "record_s": 2.618
+    }
+  }
+]

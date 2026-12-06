@@ -1,0 +1,1 @@
+{"pattern": "keyed_idempotency", "topic": "lab03_visits", "topic_messages": 60000, "topic_bytes": 20875402, "last_batch": 7, "keyed_rows": 45894, "keyed_visits": 60000, "uuid_rows": 54785, "uuid_keys": 45894, "uuid_visits": 71468, "failed": null}
