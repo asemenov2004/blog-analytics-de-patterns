@@ -48,7 +48,7 @@ with DAG("visits_stats_static", tags=["lab02", "static_late_data_integrator"], d
 
     runs = generate_backfilling_runs()
     current >> runs
-    # max_active_tis_per_dagrun=1: часы пишутся в одну Delta-таблицу на S3 — по одному писателю (ADR-0005)
+    # max_active_tis_per_dagrun=1: часы пишутся в одну Delta-таблицу на S3, писатель должен быть один (ADR-0005)
     SparkJob.partial(task_id="integrate_late_data", script="errors/hourly_stats.py",
                      max_active_tis_per_dagrun=1).expand(args=runs)
 
