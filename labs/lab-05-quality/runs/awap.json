@@ -1,0 +1,432 @@
+[
+  {
+    "run_id": "day-2026-12-20",
+    "date": "2026-12-20",
+    "state": "success",
+    "tasks": {
+      "audit_input": "success",
+      "write_staging": "success",
+      "audit_output": "success",
+      "publish": "success",
+      "observe": "success"
+    },
+    "results": {
+      "audit_input": {
+        "audit": "input",
+        "date": "2026-12-20",
+        "hours": 24,
+        "files": 24,
+        "bytes": 289655308,
+        "lines": 779206,
+        "invalid_lines": 0,
+        "invalid_pct": 0.0,
+        "missing_partitions": 0,
+        "passed": true,
+        "errors": [],
+        "list_s": 0.952,
+        "scan_s": 6.919
+      },
+      "write_staging": {
+        "pattern": "static_joiner",
+        "date": "2026-12-20",
+        "users_mode": "scd2",
+        "input_bytes": 289655308,
+        "rows": 779206,
+        "no_article": 3980,
+        "no_user": 38279,
+        "distinct_events": 779206,
+        "fingerprint": "45df4d11cacb3277",
+        "top_countries": {
+          "null": 38279,
+          "UA": 5649,
+          "LC": 5213,
+          "NZ": 5051,
+          "LI": 5007
+        },
+        "broadcast_join": true,
+        "write_s": 20.019,
+        "shuffle_write_bytes": 8200,
+        "delta_version": 0,
+        "user_metadata": {
+          "job_version": "lab04-1.0",
+          "run_id": "day-2026-12-20",
+          "users_mode": "scd2",
+          "loaded_at": "2026-12-22T08:29:49+00:00"
+        }
+      },
+      "audit_output": {
+        "audit": "output",
+        "date": "2026-12-20",
+        "rows": 779206,
+        "duplicates": 0,
+        "nulls": {},
+        "reference_days": 2,
+        "reference_rows": 780233.5,
+        "ratio": 0.999,
+        "no_article": 3980,
+        "no_article_pct": 0.511,
+        "passed": true,
+        "errors": [],
+        "scan_s": 18.243
+      },
+      "publish": {
+        "step": "publish",
+        "date": "2026-12-20",
+        "rows": 779206,
+        "version": 31,
+        "user_metadata": {
+          "run_id": "day-2026-12-20",
+          "audited": true,
+          "source": "staging"
+        },
+        "publish_s": 20.234
+      },
+      "observe": {
+        "observer": "online",
+        "date": "2026-12-20",
+        "profile": {
+          "rows": 779206,
+          "sample": 1.0,
+          "min_event_time": "2026-12-20 00:00:00.510000",
+          "max_event_time": "2026-12-20 23:59:59.582000",
+          "null_pct": {
+            "category": 0.511,
+            "country": 4.913
+          },
+          "distinct": {
+            "event_id": 807217,
+            "event_time": 829344,
+            "user_id": 9571,
+            "article_id": 6129,
+            "event_type": 2,
+            "device_type": 3,
+            "category": 8,
+            "country": 192
+          },
+          "event_type_pct": {
+            "page_view": 76.6,
+            "click": 23.4
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_id": "day-2026-12-21",
+    "date": "2026-12-21",
+    "state": "failed",
+    "tasks": {
+      "audit_input": "failed",
+      "write_staging": "upstream_failed",
+      "audit_output": "upstream_failed",
+      "publish": "upstream_failed",
+      "observe": "success"
+    },
+    "results": {
+      "observe": {
+        "observer": "online",
+        "date": "2026-12-21",
+        "profile": {
+          "rows": 0,
+          "sample": 1.0,
+          "min_event_time": "None",
+          "max_event_time": "None",
+          "null_pct": {},
+          "distinct": {
+            "event_id": 0,
+            "event_time": 0,
+            "user_id": 0,
+            "article_id": 0,
+            "event_type": 0,
+            "device_type": 0,
+            "category": 0,
+            "country": 0
+          },
+          "event_type_pct": {}
+        }
+      }
+    }
+  },
+  {
+    "run_id": "day-2026-12-22",
+    "date": "2026-12-22",
+    "state": "failed",
+    "tasks": {
+      "audit_input": "success",
+      "write_staging": "success",
+      "audit_output": "failed",
+      "publish": "upstream_failed",
+      "observe": "success"
+    },
+    "results": {
+      "audit_input": {
+        "audit": "input",
+        "date": "2026-12-22",
+        "hours": 24,
+        "files": 24,
+        "bytes": 86317281,
+        "lines": 232222,
+        "invalid_lines": 0,
+        "invalid_pct": 0.0,
+        "missing_partitions": 0,
+        "passed": true,
+        "errors": [],
+        "list_s": 1.208,
+        "scan_s": 5.262
+      },
+      "write_staging": {
+        "pattern": "static_joiner",
+        "date": "2026-12-22",
+        "users_mode": "scd2",
+        "input_bytes": 86317281,
+        "rows": 232222,
+        "no_article": 1169,
+        "no_user": 11722,
+        "distinct_events": 232222,
+        "fingerprint": "7289bc2ac1b105f2",
+        "top_countries": {
+          "null": 11722,
+          "UA": 1841,
+          "LI": 1579,
+          "MV": 1571,
+          "LC": 1510
+        },
+        "broadcast_join": true,
+        "write_s": 22.378,
+        "shuffle_write_bytes": 17186,
+        "delta_version": 1,
+        "user_metadata": {
+          "job_version": "lab04-1.0",
+          "run_id": "day-2026-12-22",
+          "users_mode": "scd2",
+          "loaded_at": "2026-12-22T08:33:06+00:00"
+        }
+      },
+      "observe": {
+        "observer": "online",
+        "date": "2026-12-22",
+        "profile": {
+          "rows": 232222,
+          "sample": 1.0,
+          "min_event_time": "2026-12-22 00:00:01.700000",
+          "max_event_time": "2026-12-22 23:59:58.794000",
+          "null_pct": {
+            "category": 0.503,
+            "country": 5.048
+          },
+          "distinct": {
+            "event_id": 234787,
+            "event_time": 240145,
+            "user_id": 9458,
+            "article_id": 5786,
+            "event_type": 2,
+            "device_type": 3,
+            "category": 8,
+            "country": 192
+          },
+          "event_type_pct": {
+            "page_view": 76.74,
+            "click": 23.26
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_id": "day-2026-12-23",
+    "date": "2026-12-23",
+    "state": "failed",
+    "tasks": {
+      "audit_input": "success",
+      "write_staging": "success",
+      "audit_output": "failed",
+      "publish": "upstream_failed",
+      "observe": "success"
+    },
+    "results": {
+      "audit_input": {
+        "audit": "input",
+        "date": "2026-12-23",
+        "hours": 24,
+        "files": 24,
+        "bytes": 289057150,
+        "lines": 777275,
+        "invalid_lines": 0,
+        "invalid_pct": 0.0,
+        "missing_partitions": 0,
+        "passed": true,
+        "errors": [],
+        "list_s": 1.03,
+        "scan_s": 7.881
+      },
+      "write_staging": {
+        "pattern": "static_joiner",
+        "date": "2026-12-23",
+        "users_mode": "scd2",
+        "input_bytes": 289057150,
+        "rows": 777275,
+        "no_article": 39203,
+        "no_user": 38408,
+        "distinct_events": 777275,
+        "fingerprint": "4abb1cf2f21e4678",
+        "top_countries": {
+          "null": 38408,
+          "UA": 5489,
+          "BT": 5173,
+          "LC": 5081,
+          "LI": 5046
+        },
+        "broadcast_join": true,
+        "write_s": 23.621,
+        "shuffle_write_bytes": 19883,
+        "delta_version": 2,
+        "user_metadata": {
+          "job_version": "lab04-1.0",
+          "run_id": "day-2026-12-23",
+          "users_mode": "scd2",
+          "loaded_at": "2026-12-22T08:35:00+00:00"
+        }
+      },
+      "observe": {
+        "observer": "online",
+        "date": "2026-12-23",
+        "profile": {
+          "rows": 777275,
+          "sample": 1.0,
+          "min_event_time": "2026-12-23 00:00:00.510000",
+          "max_event_time": "2026-12-23 23:59:59.911000",
+          "null_pct": {
+            "category": 5.044,
+            "country": 4.941
+          },
+          "distinct": {
+            "event_id": 776843,
+            "event_time": 784583,
+            "user_id": 9571,
+            "article_id": 6129,
+            "event_type": 2,
+            "device_type": 3,
+            "category": 8,
+            "country": 192
+          },
+          "event_type_pct": {
+            "page_view": 76.63,
+            "click": 23.37
+          }
+        }
+      }
+    }
+  },
+  {
+    "run_id": "day-2026-12-24",
+    "date": "2026-12-24",
+    "state": "success",
+    "tasks": {
+      "audit_input": "success",
+      "write_staging": "success",
+      "audit_output": "success",
+      "publish": "success",
+      "observe": "success"
+    },
+    "results": {
+      "audit_input": {
+        "audit": "input",
+        "date": "2026-12-24",
+        "hours": 24,
+        "files": 24,
+        "bytes": 289655308,
+        "lines": 779206,
+        "invalid_lines": 0,
+        "invalid_pct": 0.0,
+        "missing_partitions": 0,
+        "passed": true,
+        "errors": [],
+        "list_s": 0.991,
+        "scan_s": 7.343
+      },
+      "write_staging": {
+        "pattern": "static_joiner",
+        "date": "2026-12-24",
+        "users_mode": "scd2",
+        "input_bytes": 289655308,
+        "rows": 779206,
+        "no_article": 3980,
+        "no_user": 38279,
+        "distinct_events": 779206,
+        "fingerprint": "45df4d11cacb3277",
+        "top_countries": {
+          "null": 38279,
+          "UA": 5649,
+          "LC": 5213,
+          "NZ": 5051,
+          "LI": 5007
+        },
+        "broadcast_join": true,
+        "write_s": 26.525,
+        "shuffle_write_bytes": 23192,
+        "delta_version": 3,
+        "user_metadata": {
+          "job_version": "lab04-1.0",
+          "run_id": "day-2026-12-24",
+          "users_mode": "scd2",
+          "loaded_at": "2026-12-22T08:37:07+00:00"
+        }
+      },
+      "audit_output": {
+        "audit": "output",
+        "date": "2026-12-24",
+        "rows": 779206,
+        "duplicates": 0,
+        "nulls": {},
+        "reference_days": 3,
+        "reference_rows": 779206,
+        "ratio": 1.0,
+        "no_article": 3980,
+        "no_article_pct": 0.511,
+        "passed": true,
+        "errors": [],
+        "scan_s": 27.139
+      },
+      "publish": {
+        "step": "publish",
+        "date": "2026-12-24",
+        "rows": 779206,
+        "version": 32,
+        "user_metadata": {
+          "run_id": "day-2026-12-24",
+          "audited": true,
+          "source": "staging"
+        },
+        "publish_s": 25.017
+      },
+      "observe": {
+        "observer": "online",
+        "date": "2026-12-24",
+        "profile": {
+          "rows": 779206,
+          "sample": 1.0,
+          "min_event_time": "2026-12-24 00:00:00.510000",
+          "max_event_time": "2026-12-24 23:59:59.582000",
+          "null_pct": {
+            "category": 0.511,
+            "country": 4.913
+          },
+          "distinct": {
+            "event_id": 807217,
+            "event_time": 751496,
+            "user_id": 9571,
+            "article_id": 6129,
+            "event_type": 2,
+            "device_type": 3,
+            "category": 8,
+            "country": 192
+          },
+          "event_type_pct": {
+            "page_view": 76.6,
+            "click": 23.4
+          }
+        }
+      }
+    }
+  }
+]

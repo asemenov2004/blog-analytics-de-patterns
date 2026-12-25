@@ -1,0 +1,52 @@
+{
+  "subject": "lab05-visits-value",
+  "matrix": {
+    "v2_add_optional": {
+      "BACKWARD": true,
+      "FORWARD": true,
+      "FULL": true
+    },
+    "add_required": {
+      "BACKWARD": false,
+      "FORWARD": true,
+      "FULL": false
+    },
+    "drop_field": {
+      "BACKWARD": true,
+      "FORWARD": false,
+      "FULL": false
+    },
+    "v3_rename_type": {
+      "BACKWARD": false,
+      "FORWARD": false,
+      "FULL": false
+    }
+  },
+  "flow": [
+    {
+      "schema": "v1",
+      "http": 200,
+      "id": 8,
+      "error_code": null,
+      "message": ""
+    },
+    {
+      "schema": "v2_add_optional",
+      "http": 200,
+      "id": 9,
+      "error_code": null,
+      "message": ""
+    },
+    {
+      "schema": "v3_rename_type",
+      "http": 409,
+      "id": null,
+      "error_code": 409,
+      "message": "Schema being registered is incompatible with an earlier schema for subject \"lab05-visits-value\", details: [{errorType:'TYPE_MISMATCH', description:'The type (path '/fields/1/type') of a field in the new schema does not match with the old schema', additionalInfo:'reader type: LONG not compatible with"
+    }
+  ],
+  "versions": [
+    1,
+    2
+  ]
+}

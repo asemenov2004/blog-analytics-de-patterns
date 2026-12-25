@@ -1,0 +1,609 @@
+[
+  {
+    "run_id": "offline-1",
+    "date": null,
+    "state": "success",
+    "tasks": {
+      "observe_offline": "success"
+    },
+    "results": {
+      "observe_offline": {
+        "observer": "offline",
+        "from_version": 0,
+        "to_version": 32,
+        "commits": 33,
+        "observations": [
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": "2026-12-17",
+            "version": 0,
+            "operation": "WRITE",
+            "lag_s": 318737.3,
+            "profile": {
+              "commit_rows": 779206,
+              "user_metadata": "{\"job_version\": \"lab04-1.0\", \"run_id\": \"demo-1\", \"users_mode\": \"scd2\", \"loaded_at\": \"2026-12-18T16:07:08+00:00\"}",
+              "rows": 779206,
+              "sample": 1.0,
+              "min_event_time": "2026-12-17 00:00:00.510000",
+              "max_event_time": "2026-12-17 23:59:59.582000",
+              "null_pct": {
+                "category": 0.511,
+                "country": 3.669
+              },
+              "distinct": {
+                "event_id": 807217,
+                "event_time": 758098,
+                "user_id": 9571,
+                "article_id": 6129,
+                "event_type": 2,
+                "device_type": 3,
+                "category": 8,
+                "country": 192
+              },
+              "event_type_pct": {
+                "page_view": 76.6,
+                "click": 23.4
+              }
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": "2026-12-17",
+            "version": 1,
+            "operation": "WRITE",
+            "lag_s": 318604.3,
+            "profile": {
+              "commit_rows": 779206,
+              "user_metadata": "{\"job_version\": \"lab04-1.0\", \"run_id\": \"demo-2\", \"users_mode\": \"scd2\", \"loaded_at\": \"2026-12-18T16:09:33+00:00\"}",
+              "rows": 779206,
+              "sample": 1.0,
+              "min_event_time": "2026-12-17 00:00:00.510000",
+              "max_event_time": "2026-12-17 23:59:59.582000",
+              "null_pct": {
+                "category": 0.511,
+                "country": 3.669
+              },
+              "distinct": {
+                "event_id": 807217,
+                "event_time": 758098,
+                "user_id": 9571,
+                "article_id": 6129,
+                "event_type": 2,
+                "device_type": 3,
+                "category": 8,
+                "country": 192
+              },
+              "event_type_pct": {
+                "page_view": 76.6,
+                "click": 23.4
+              }
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": "2026-12-17",
+            "version": 2,
+            "operation": "WRITE",
+            "lag_s": 318533.3,
+            "profile": {
+              "commit_rows": 779206,
+              "user_metadata": "{\"job_version\": \"lab04-1.0\", \"run_id\": \"demo-2-current\", \"users_mode\": \"current\", \"loaded_at\": \"2026-12-18T16:10:46+00:00\"}",
+              "rows": 779206,
+              "sample": 1.0,
+              "min_event_time": "2026-12-17 00:00:00.510000",
+              "max_event_time": "2026-12-17 23:59:59.582000",
+              "null_pct": {
+                "category": 0.511,
+                "country": 4.913
+              },
+              "distinct": {
+                "event_id": 807217,
+                "event_time": 758098,
+                "user_id": 9571,
+                "article_id": 6129,
+                "event_type": 2,
+                "device_type": 3,
+                "category": 8,
+                "country": 192
+              },
+              "event_type_pct": {
+                "page_view": 76.6,
+                "click": 23.4
+              }
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": "2026-12-17",
+            "version": 3,
+            "operation": "WRITE",
+            "lag_s": 318479.3,
+            "profile": {
+              "commit_rows": 779206,
+              "user_metadata": "{\"job_version\": \"lab04-1.0\", \"run_id\": \"backfill__2026-12-17T00_00_00+00_00\", \"users_mode\": \"scd2\", \"loaded_at\": \"2026-12-18T16:11:39+00:00\"}",
+              "rows": 779206,
+              "sample": 1.0,
+              "min_event_time": "2026-12-17 00:00:00.510000",
+              "max_event_time": "2026-12-17 23:59:59.582000",
+              "null_pct": {
+                "category": 0.511,
+                "country": 3.669
+              },
+              "distinct": {
+                "event_id": 807217,
+                "event_time": 758098,
+                "user_id": 9571,
+                "article_id": 6129,
+                "event_type": 2,
+                "device_type": 3,
+                "category": 8,
+                "country": 192
+              },
+              "event_type_pct": {
+                "page_view": 76.6,
+                "click": 23.4
+              }
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": "2026-12-18",
+            "version": 4,
+            "operation": "WRITE",
+            "lag_s": 318335.3,
+            "profile": {
+              "commit_rows": 781261,
+              "user_metadata": "{\"job_version\": \"lab04-1.0\", \"run_id\": \"scheduled__2026-12-18T00_00_00+00_00\", \"users_mode\": \"scd2\", \"loaded_at\": \"2026-12-18T16:14:03+00:00\"}",
+              "rows": 781261,
+              "sample": 1.0,
+              "min_event_time": "2026-12-17 23:59:59.307000",
+              "max_event_time": "2026-12-18 23:59:59.765000",
+              "null_pct": {
+                "category": 0.485,
+                "country": 4.879
+              },
+              "distinct": {
+                "event_id": 751341,
+                "event_time": 813134,
+                "user_id": 9571,
+                "article_id": 6129,
+                "event_type": 2,
+                "device_type": 3,
+                "category": 8,
+                "country": 192
+              },
+              "event_type_pct": {
+                "page_view": 76.67,
+                "click": 23.33
+              }
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 5,
+            "operation": "CHANGE COLUMN",
+            "lag_s": 3175.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 6,
+            "operation": "CHANGE COLUMN",
+            "lag_s": 3175.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 7,
+            "operation": "CHANGE COLUMN",
+            "lag_s": 3174.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 8,
+            "operation": "ADD CONSTRAINT",
+            "lag_s": 2765.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 9,
+            "operation": "ADD CONSTRAINT",
+            "lag_s": 2762.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 10,
+            "operation": "ADD CONSTRAINT",
+            "lag_s": 2759.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 11,
+            "operation": "ADD CONSTRAINT",
+            "lag_s": 2753.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 12,
+            "operation": "ADD CONSTRAINT",
+            "lag_s": 2751.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 13,
+            "operation": "ADD CONSTRAINT",
+            "lag_s": 2748.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 14,
+            "operation": "ADD CONSTRAINT",
+            "lag_s": 2746.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": "2026-12-20",
+            "version": 15,
+            "operation": "WRITE",
+            "lag_s": 2537.3,
+            "profile": {
+              "commit_rows": 779206,
+              "user_metadata": "{\"run_id\": \"manual__2026-12-22T07_55_35.613400_00_00\", \"audited\": true, \"source\": \"staging\"}",
+              "rows": 779206,
+              "sample": 1.0,
+              "min_event_time": "2026-12-20 00:00:00.510000",
+              "max_event_time": "2026-12-20 23:59:59.582000",
+              "null_pct": {
+                "category": 0.511,
+                "country": 4.913
+              },
+              "distinct": {
+                "event_id": 807217,
+                "event_time": 829344,
+                "user_id": 9571,
+                "article_id": 6129,
+                "event_type": 2,
+                "device_type": 3,
+                "category": 8,
+                "country": 192
+              },
+              "event_type_pct": {
+                "page_view": 76.6,
+                "click": 23.4
+              }
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 16,
+            "operation": "DROP CONSTRAINT",
+            "lag_s": 770.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 17,
+            "operation": "DROP CONSTRAINT",
+            "lag_s": 769.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 18,
+            "operation": "DROP CONSTRAINT",
+            "lag_s": 769.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 19,
+            "operation": "DROP CONSTRAINT",
+            "lag_s": 769.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 20,
+            "operation": "DROP CONSTRAINT",
+            "lag_s": 769.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 21,
+            "operation": "DROP CONSTRAINT",
+            "lag_s": 765.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 22,
+            "operation": "DROP CONSTRAINT",
+            "lag_s": 765.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 23,
+            "operation": "DELETE",
+            "lag_s": 762.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 24,
+            "operation": "ADD CONSTRAINT",
+            "lag_s": 732.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 25,
+            "operation": "ADD CONSTRAINT",
+            "lag_s": 729.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 26,
+            "operation": "ADD CONSTRAINT",
+            "lag_s": 726.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 27,
+            "operation": "ADD CONSTRAINT",
+            "lag_s": 723.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 28,
+            "operation": "ADD CONSTRAINT",
+            "lag_s": 721.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 29,
+            "operation": "ADD CONSTRAINT",
+            "lag_s": 719.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": null,
+            "version": 30,
+            "operation": "ADD CONSTRAINT",
+            "lag_s": 717.3,
+            "profile": {
+              "commit_rows": 0,
+              "user_metadata": null
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": "2026-12-20",
+            "version": 31,
+            "operation": "WRITE",
+            "lag_s": 510.3,
+            "profile": {
+              "commit_rows": 779206,
+              "user_metadata": "{\"run_id\": \"day-2026-12-20\", \"audited\": true, \"source\": \"staging\"}",
+              "rows": 779206,
+              "sample": 1.0,
+              "min_event_time": "2026-12-20 00:00:00.510000",
+              "max_event_time": "2026-12-20 23:59:59.582000",
+              "null_pct": {
+                "category": 0.511,
+                "country": 4.913
+              },
+              "distinct": {
+                "event_id": 807217,
+                "event_time": 829344,
+                "user_id": 9571,
+                "article_id": 6129,
+                "event_type": 2,
+                "device_type": 3,
+                "category": 8,
+                "country": 192
+              },
+              "event_type_pct": {
+                "page_view": 76.6,
+                "click": 23.4
+              }
+            }
+          },
+          {
+            "observer": "offline",
+            "run_id": "offline-1",
+            "date": "2026-12-24",
+            "version": 32,
+            "operation": "WRITE",
+            "lag_s": 26.3,
+            "profile": {
+              "commit_rows": 779206,
+              "user_metadata": "{\"run_id\": \"day-2026-12-24\", \"audited\": true, \"source\": \"staging\"}",
+              "rows": 779206,
+              "sample": 1.0,
+              "min_event_time": "2026-12-24 00:00:00.510000",
+              "max_event_time": "2026-12-24 23:59:59.582000",
+              "null_pct": {
+                "category": 0.511,
+                "country": 4.913
+              },
+              "distinct": {
+                "event_id": 807217,
+                "event_time": 751496,
+                "user_id": 9571,
+                "article_id": 6129,
+                "event_type": 2,
+                "device_type": 3,
+                "category": 8,
+                "country": 192
+              },
+              "event_type_pct": {
+                "page_view": 76.6,
+                "click": 23.4
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "offline-2",
+    "date": null,
+    "state": "success",
+    "tasks": {
+      "observe_offline": "success"
+    },
+    "results": {
+      "observe_offline": {
+        "observer": "offline",
+        "from_version": 33,
+        "to_version": 32,
+        "commits": 0,
+        "observations": []
+      }
+    }
+  }
+]

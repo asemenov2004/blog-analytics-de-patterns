@@ -1,0 +1,781 @@
+{
+  "setup": {
+    "spark": "local[2], driver 2g, контейнер до 3 ГБ",
+    "memory": "пик docker stats, опрос ~1 с"
+  },
+  "audit_in": [
+    {
+      "audit": "input",
+      "date": "2026-12-01T00",
+      "hours": 24,
+      "files": 24,
+      "bytes": 271983216,
+      "lines": 779617,
+      "invalid_lines": 0,
+      "invalid_pct": 0.0,
+      "missing_partitions": 0,
+      "passed": true,
+      "errors": [],
+      "list_s": 0.978,
+      "scan_s": 6.675,
+      "peak_mem_bytes": 1254130450,
+      "hours_n": 24
+    },
+    {
+      "audit": "input",
+      "date": "2026-12-01T00",
+      "hours": 48,
+      "files": 48,
+      "bytes": 546597826,
+      "lines": 1566811,
+      "invalid_lines": 0,
+      "invalid_pct": 0.0,
+      "missing_partitions": 0,
+      "passed": true,
+      "errors": [],
+      "list_s": 1.369,
+      "scan_s": 9.138,
+      "peak_mem_bytes": 1261646643,
+      "hours_n": 48
+    },
+    {
+      "audit": "input",
+      "date": "2026-12-01T00",
+      "hours": 96,
+      "files": 96,
+      "bytes": 1093904989,
+      "lines": 3135375,
+      "invalid_lines": 0,
+      "invalid_pct": 0.0,
+      "missing_partitions": 0,
+      "passed": true,
+      "errors": [],
+      "list_s": 1.95,
+      "scan_s": 14.777,
+      "peak_mem_bytes": 1374389534,
+      "hours_n": 96
+    },
+    {
+      "audit": "input",
+      "date": "2026-12-01T00",
+      "hours": 192,
+      "files": 192,
+      "bytes": 2185748014,
+      "lines": 6265548,
+      "invalid_lines": 0,
+      "invalid_pct": 0.0,
+      "missing_partitions": 0,
+      "passed": true,
+      "errors": [],
+      "list_s": 2.161,
+      "scan_s": 22.356,
+      "peak_mem_bytes": 1173599813,
+      "hours_n": 192
+    },
+    {
+      "audit": "input",
+      "date": "2026-12-01T00",
+      "hours": 384,
+      "files": 384,
+      "bytes": 4364728955,
+      "lines": 12512341,
+      "invalid_lines": 0,
+      "invalid_pct": 0.0,
+      "missing_partitions": 0,
+      "passed": true,
+      "errors": [],
+      "list_s": 3.573,
+      "scan_s": 39.466,
+      "peak_mem_bytes": 1345398505,
+      "hours_n": 384
+    }
+  ],
+  "audit_out": [
+    {
+      "audit": "output",
+      "date": null,
+      "rows": 779617,
+      "duplicates": 0,
+      "nulls": {},
+      "passed": true,
+      "errors": [],
+      "scan_s": 10.737,
+      "peak_mem_bytes": 1097364144,
+      "hours_n": 24
+    },
+    {
+      "audit": "output",
+      "date": null,
+      "rows": 1566811,
+      "duplicates": 0,
+      "nulls": {},
+      "passed": true,
+      "errors": [],
+      "scan_s": 13.001,
+      "peak_mem_bytes": 1091995435,
+      "hours_n": 48
+    },
+    {
+      "audit": "output",
+      "date": null,
+      "rows": 3135375,
+      "duplicates": 0,
+      "nulls": {},
+      "passed": true,
+      "errors": [],
+      "scan_s": 15.111,
+      "peak_mem_bytes": 1182189748,
+      "hours_n": 96
+    },
+    {
+      "audit": "output",
+      "date": null,
+      "rows": 6265548,
+      "duplicates": 0,
+      "nulls": {},
+      "passed": true,
+      "errors": [],
+      "scan_s": 20.333,
+      "peak_mem_bytes": 1446330236,
+      "hours_n": 192
+    },
+    {
+      "audit": "output",
+      "date": null,
+      "rows": 12512341,
+      "duplicates": 0,
+      "nulls": {},
+      "passed": true,
+      "errors": [],
+      "scan_s": 28.625,
+      "peak_mem_bytes": 1492501135,
+      "hours_n": 384
+    }
+  ],
+  "constraints": [
+    {
+      "bench": "constraints",
+      "hours": 24,
+      "rows": 779617,
+      "table_bytes": 44030055,
+      "peak_mem_bytes": 1678258470,
+      "constrained": false,
+      "bad_last": false,
+      "seconds": 2.345,
+      "outcome": "записано",
+      "rows_written": 779617,
+      "seconds_all": [
+        2.789,
+        2.345,
+        3.649,
+        3.492,
+        7.281
+      ]
+    },
+    {
+      "bench": "constraints",
+      "hours": 24,
+      "rows": 779617,
+      "table_bytes": 44030055,
+      "peak_mem_bytes": 1678258470,
+      "constrained": true,
+      "bad_last": false,
+      "seconds": 2.418,
+      "outcome": "записано",
+      "rows_written": 779617,
+      "seconds_all": [
+        2.418,
+        4.472,
+        3.665,
+        3.354,
+        6.001
+      ]
+    },
+    {
+      "bench": "constraints",
+      "hours": 24,
+      "rows": 779617,
+      "table_bytes": 44030055,
+      "peak_mem_bytes": 1678258470,
+      "constrained": true,
+      "bad_last": true,
+      "seconds": 0.61,
+      "outcome": "DELTA_VIOLATE_CONSTRAINT_WITH_VALUES",
+      "rows_written": 0,
+      "seconds_all": [
+        0.916,
+        0.721,
+        0.637,
+        0.623,
+        0.61
+      ]
+    },
+    {
+      "bench": "constraints",
+      "hours": 48,
+      "rows": 1566811,
+      "table_bytes": 88487663,
+      "peak_mem_bytes": 1861868322,
+      "constrained": false,
+      "bad_last": false,
+      "seconds": 4.102,
+      "outcome": "записано",
+      "rows_written": 1566811,
+      "seconds_all": [
+        5.102,
+        4.206,
+        4.308,
+        4.102,
+        4.149
+      ]
+    },
+    {
+      "bench": "constraints",
+      "hours": 48,
+      "rows": 1566811,
+      "table_bytes": 88487663,
+      "peak_mem_bytes": 1861868322,
+      "constrained": true,
+      "bad_last": false,
+      "seconds": 4.397,
+      "outcome": "записано",
+      "rows_written": 1566811,
+      "seconds_all": [
+        4.908,
+        6.553,
+        4.397,
+        4.443,
+        4.516
+      ]
+    },
+    {
+      "bench": "constraints",
+      "hours": 48,
+      "rows": 1566811,
+      "table_bytes": 88487663,
+      "peak_mem_bytes": 1861868322,
+      "constrained": true,
+      "bad_last": true,
+      "seconds": 0.637,
+      "outcome": "DELTA_VIOLATE_CONSTRAINT_WITH_VALUES",
+      "rows_written": 0,
+      "seconds_all": [
+        0.816,
+        0.661,
+        0.65,
+        0.637,
+        0.721
+      ]
+    },
+    {
+      "bench": "constraints",
+      "hours": 96,
+      "rows": 3135375,
+      "table_bytes": 177074347,
+      "peak_mem_bytes": 2514703351,
+      "constrained": false,
+      "bad_last": false,
+      "seconds": 8.009,
+      "outcome": "записано",
+      "rows_written": 3135375,
+      "seconds_all": [
+        19.966,
+        8.009,
+        8.031,
+        12.724,
+        21.722
+      ]
+    },
+    {
+      "bench": "constraints",
+      "hours": 96,
+      "rows": 3135375,
+      "table_bytes": 177074347,
+      "peak_mem_bytes": 2514703351,
+      "constrained": true,
+      "bad_last": false,
+      "seconds": 8.459,
+      "outcome": "записано",
+      "rows_written": 3135375,
+      "seconds_all": [
+        8.662,
+        10.831,
+        8.459,
+        10.221,
+        28.773
+      ]
+    },
+    {
+      "bench": "constraints",
+      "hours": 96,
+      "rows": 3135375,
+      "table_bytes": 177074347,
+      "peak_mem_bytes": 2514703351,
+      "constrained": true,
+      "bad_last": true,
+      "seconds": 0.609,
+      "outcome": "DELTA_VIOLATE_CONSTRAINT_WITH_VALUES",
+      "rows_written": 0,
+      "seconds_all": [
+        0.936,
+        0.808,
+        0.667,
+        0.609,
+        0.768
+      ]
+    },
+    {
+      "bench": "constraints",
+      "hours": 192,
+      "rows": 6265548,
+      "table_bytes": 353850651,
+      "peak_mem_bytes": 2118492618,
+      "constrained": false,
+      "bad_last": false,
+      "seconds": 15.657,
+      "outcome": "записано",
+      "rows_written": 6265548,
+      "seconds_all": [
+        23.702,
+        15.95,
+        19.691,
+        48.044,
+        15.657
+      ]
+    },
+    {
+      "bench": "constraints",
+      "hours": 192,
+      "rows": 6265548,
+      "table_bytes": 353850651,
+      "peak_mem_bytes": 2118492618,
+      "constrained": true,
+      "bad_last": false,
+      "seconds": 16.251,
+      "outcome": "записано",
+      "rows_written": 6265548,
+      "seconds_all": [
+        41.271,
+        41.525,
+        36.645,
+        16.251,
+        22.945
+      ]
+    },
+    {
+      "bench": "constraints",
+      "hours": 192,
+      "rows": 6265548,
+      "table_bytes": 353850651,
+      "peak_mem_bytes": 2118492618,
+      "constrained": true,
+      "bad_last": true,
+      "seconds": 0.657,
+      "outcome": "DELTA_VIOLATE_CONSTRAINT_WITH_VALUES",
+      "rows_written": 0,
+      "seconds_all": [
+        2.817,
+        0.752,
+        0.68,
+        0.714,
+        0.657
+      ]
+    }
+  ],
+  "observer": [
+    {
+      "bench": "observer",
+      "table": "silver_24h",
+      "sample": 1.0,
+      "table_bytes": 44030055,
+      "seconds": 3.757,
+      "profile": {
+        "rows": 779617,
+        "sample": 1.0,
+        "min_event_time": "2026-12-01 00:00:00.510000",
+        "max_event_time": "2026-12-01 23:59:59.710000",
+        "null_pct": {},
+        "distinct": {
+          "event_id": 781809,
+          "event_time": 756707,
+          "user_id": 9571,
+          "article_id": 4968,
+          "event_type": 2
+        },
+        "event_type_pct": {
+          "page_view": 76.61,
+          "click": 23.39
+        }
+      },
+      "peak_mem_bytes": 1212254519,
+      "hours": 24,
+      "seconds_all": [
+        3.78,
+        3.993,
+        3.757
+      ]
+    },
+    {
+      "bench": "observer",
+      "table": "silver_24h",
+      "sample": 0.1,
+      "table_bytes": 44030055,
+      "seconds": 3.456,
+      "profile": {
+        "rows": 776820,
+        "sample": 0.1,
+        "min_event_time": "2026-12-01 00:00:01.660000",
+        "max_event_time": "2026-12-01 23:59:59.710000",
+        "null_pct": {},
+        "distinct": {
+          "event_id": 808550,
+          "event_time": 75843,
+          "user_id": 9540,
+          "article_id": 4968,
+          "event_type": 2
+        },
+        "event_type_pct": {
+          "page_view": 76.69,
+          "click": 23.31
+        }
+      },
+      "peak_mem_bytes": 1197222133,
+      "hours": 24,
+      "seconds_all": [
+        3.456,
+        3.669,
+        3.557
+      ]
+    },
+    {
+      "bench": "observer",
+      "table": "silver_48h",
+      "sample": 1.0,
+      "table_bytes": 88487663,
+      "seconds": 4.601,
+      "profile": {
+        "rows": 1566811,
+        "sample": 1.0,
+        "min_event_time": "2026-12-01 00:00:00.510000",
+        "max_event_time": "2026-12-02 23:59:59.773000",
+        "null_pct": {},
+        "distinct": {
+          "event_id": 1558441,
+          "event_time": 1591641,
+          "user_id": 9571,
+          "article_id": 4968,
+          "event_type": 2
+        },
+        "event_type_pct": {
+          "page_view": 76.61,
+          "click": 23.39
+        }
+      },
+      "peak_mem_bytes": 1171452329,
+      "hours": 48,
+      "seconds_all": [
+        5.8,
+        4.925,
+        4.601
+      ]
+    },
+    {
+      "bench": "observer",
+      "table": "silver_48h",
+      "sample": 0.1,
+      "table_bytes": 88487663,
+      "seconds": 4.318,
+      "profile": {
+        "rows": 1565490,
+        "sample": 0.1,
+        "min_event_time": "2026-12-01 00:00:01.767000",
+        "max_event_time": "2026-12-02 23:59:57.495000",
+        "null_pct": {},
+        "distinct": {
+          "event_id": 1653590,
+          "event_time": 147856,
+          "user_id": 9571,
+          "article_id": 4968,
+          "event_type": 2
+        },
+        "event_type_pct": {
+          "page_view": 76.64,
+          "click": 23.36
+        }
+      },
+      "peak_mem_bytes": 1114544013,
+      "hours": 48,
+      "seconds_all": [
+        4.318,
+        4.742,
+        4.851
+      ]
+    },
+    {
+      "bench": "observer",
+      "table": "silver_96h",
+      "sample": 1.0,
+      "table_bytes": 177074347,
+      "seconds": 6.034,
+      "profile": {
+        "rows": 3135375,
+        "sample": 1.0,
+        "min_event_time": "2026-12-01 00:00:00.510000",
+        "max_event_time": "2026-12-04 23:59:59.386000",
+        "null_pct": {},
+        "distinct": {
+          "event_id": 3079710,
+          "event_time": 3066256,
+          "user_id": 9571,
+          "article_id": 4968,
+          "event_type": 2
+        },
+        "event_type_pct": {
+          "page_view": 76.57,
+          "click": 23.43
+        }
+      },
+      "peak_mem_bytes": 1242319290,
+      "hours": 96,
+      "seconds_all": [
+        6.073,
+        6.034,
+        6.344
+      ]
+    },
+    {
+      "bench": "observer",
+      "table": "silver_96h",
+      "sample": 0.1,
+      "table_bytes": 177074347,
+      "seconds": 5.315,
+      "profile": {
+        "rows": 3133650,
+        "sample": 0.1,
+        "min_event_time": "2026-12-01 00:00:00.564000",
+        "max_event_time": "2026-12-04 23:59:58.239000",
+        "null_pct": {},
+        "distinct": {
+          "event_id": 2921930,
+          "event_time": 301825,
+          "user_id": 9571,
+          "article_id": 4968,
+          "event_type": 2
+        },
+        "event_type_pct": {
+          "page_view": 76.57,
+          "click": 23.43
+        }
+      },
+      "peak_mem_bytes": 1184337231,
+      "hours": 96,
+      "seconds_all": [
+        5.685,
+        5.315,
+        5.49
+      ]
+    },
+    {
+      "bench": "observer",
+      "table": "silver_192h",
+      "sample": 1.0,
+      "table_bytes": 353850651,
+      "seconds": 8.843,
+      "profile": {
+        "rows": 6265548,
+        "sample": 1.0,
+        "min_event_time": "2026-12-01 00:00:00.510000",
+        "max_event_time": "2026-12-08 23:59:59.462000",
+        "null_pct": {},
+        "distinct": {
+          "event_id": 6019173,
+          "event_time": 5960354,
+          "user_id": 9571,
+          "article_id": 4968,
+          "event_type": 2
+        },
+        "event_type_pct": {
+          "page_view": 76.61,
+          "click": 23.39
+        }
+      },
+      "peak_mem_bytes": 1111322787,
+      "hours": 192,
+      "seconds_all": [
+        8.843,
+        9.326,
+        9.669
+      ]
+    },
+    {
+      "bench": "observer",
+      "table": "silver_192h",
+      "sample": 0.1,
+      "table_bytes": 353850651,
+      "seconds": 7.945,
+      "profile": {
+        "rows": 6268850,
+        "sample": 0.1,
+        "min_event_time": "2026-12-01 00:00:00.564000",
+        "max_event_time": "2026-12-08 23:59:59.275000",
+        "null_pct": {},
+        "distinct": {
+          "event_id": 6465110,
+          "event_time": 662457,
+          "user_id": 9571,
+          "article_id": 4968,
+          "event_type": 2
+        },
+        "event_type_pct": {
+          "page_view": 76.64,
+          "click": 23.36
+        }
+      },
+      "peak_mem_bytes": 1148903751,
+      "hours": 192,
+      "seconds_all": [
+        7.945,
+        8.396,
+        8.22
+      ]
+    },
+    {
+      "bench": "observer",
+      "table": "silver_384h",
+      "sample": 1.0,
+      "table_bytes": 706691839,
+      "seconds": 21.752,
+      "profile": {
+        "rows": 12512341,
+        "sample": 1.0,
+        "min_event_time": "2026-12-01 00:00:00.510000",
+        "max_event_time": "2026-12-16 23:59:59.177000",
+        "null_pct": {},
+        "distinct": {
+          "event_id": 13135761,
+          "event_time": 12098456,
+          "user_id": 9571,
+          "article_id": 4968,
+          "event_type": 2
+        },
+        "event_type_pct": {
+          "page_view": 76.64,
+          "click": 23.36
+        }
+      },
+      "peak_mem_bytes": 1225139421,
+      "hours": 384,
+      "seconds_all": [
+        25.098,
+        21.752,
+        24.692
+      ]
+    },
+    {
+      "bench": "observer",
+      "table": "silver_384h",
+      "sample": 0.1,
+      "table_bytes": 706691839,
+      "seconds": 20.885,
+      "profile": {
+        "rows": 12519490,
+        "sample": 0.1,
+        "min_event_time": "2026-12-01 00:00:09.155000",
+        "max_event_time": "2026-12-16 23:59:59.040000",
+        "null_pct": {},
+        "distinct": {
+          "event_id": 12036860,
+          "event_time": 1187968,
+          "user_id": 9571,
+          "article_id": 4968,
+          "event_type": 2
+        },
+        "event_type_pct": {
+          "page_view": 76.67,
+          "click": 23.33
+        }
+      },
+      "peak_mem_bytes": 1376537018,
+      "hours": 384,
+      "seconds_all": [
+        21.417,
+        20.885,
+        26.928
+      ]
+    }
+  ],
+  "producer": [
+    {
+      "messages": 250000,
+      "validate": false,
+      "send_s": 17.938,
+      "wall_s": 22.426,
+      "peak_mem_bytes": 69331845,
+      "rejected": 0,
+      "malformed": 4938
+    },
+    {
+      "messages": 250000,
+      "validate": true,
+      "send_s": 21.861,
+      "wall_s": 24.913,
+      "peak_mem_bytes": 68534927,
+      "rejected": 4938,
+      "malformed": 4938
+    },
+    {
+      "messages": 500000,
+      "validate": false,
+      "send_s": 34.349,
+      "wall_s": 38.172,
+      "peak_mem_bytes": 108632473,
+      "rejected": 0,
+      "malformed": 9913
+    },
+    {
+      "messages": 500000,
+      "validate": true,
+      "send_s": 47.371,
+      "wall_s": 52.364,
+      "peak_mem_bytes": 107164467,
+      "rejected": 9913,
+      "malformed": 9913
+    },
+    {
+      "messages": 1000000,
+      "validate": false,
+      "send_s": 72.325,
+      "wall_s": 75.628,
+      "peak_mem_bytes": 154769817,
+      "rejected": 0,
+      "malformed": 19876
+    },
+    {
+      "messages": 1000000,
+      "validate": true,
+      "send_s": 89.347,
+      "wall_s": 93.303,
+      "peak_mem_bytes": 107898470,
+      "rejected": 19876,
+      "malformed": 19876
+    },
+    {
+      "messages": 2000000,
+      "validate": false,
+      "send_s": 147.588,
+      "wall_s": 153.28,
+      "peak_mem_bytes": 167457587,
+      "rejected": 0,
+      "malformed": 39734
+    },
+    {
+      "messages": 2000000,
+      "validate": true,
+      "send_s": 185.935,
+      "wall_s": 192.676,
+      "peak_mem_bytes": 251867955,
+      "rejected": 39734,
+      "malformed": 39734
+    }
+  ]
+}

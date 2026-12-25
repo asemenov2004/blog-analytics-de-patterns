@@ -1,0 +1,1 @@
+{"action": "add", "added_checks": [], "constraints": ["device_type_known", "event_id_present", "event_time_present", "event_time_sane", "event_type_known", "user_id_positive", "user_id_present"], "version": 30}

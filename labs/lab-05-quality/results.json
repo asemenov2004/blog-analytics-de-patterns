@@ -1,0 +1,288 @@
+{
+  "truth_days": {
+    "2026-12-20": {
+      "malformed": 0,
+      "orphans": 3980,
+      "records": 779210
+    },
+    "2026-12-21": {
+      "malformed": 23312,
+      "orphans": 3980,
+      "records": 779210
+    },
+    "2026-12-22": {
+      "malformed": 0,
+      "orphans": 1169,
+      "records": 232222
+    },
+    "2026-12-23": {
+      "malformed": 0,
+      "orphans": 39203,
+      "records": 777280
+    },
+    "2026-12-24": {
+      "malformed": 0,
+      "orphans": 3980,
+      "records": 779210
+    }
+  },
+  "checks": [
+    {
+      "check": "AWAP: хорошие дни опубликованы, дни с дефектами остановлены на нужном аудите",
+      "ok": true,
+      "detail": {
+        "2026-12-20": [
+          "success",
+          null
+        ],
+        "2026-12-21": [
+          "failed",
+          "audit_input"
+        ],
+        "2026-12-22": [
+          "failed",
+          "audit_output"
+        ],
+        "2026-12-23": [
+          "failed",
+          "audit_output"
+        ],
+        "2026-12-24": [
+          "success",
+          null
+        ]
+      }
+    },
+    {
+      "check": "AWAP: в витрине только проверенные дни",
+      "ok": true,
+      "detail": {
+        "2026-12-17": 779206,
+        "2026-12-18": 781261,
+        "2026-12-20": 779206,
+        "2026-12-24": 779206
+      }
+    },
+    {
+      "check": "Аудит входа: битых строк = журнал генератора (день 21)",
+      "ok": true,
+      "detail": {
+        "invalid_lines": 23312,
+        "truth": 23312,
+        "invalid_pct": 2.992
+      }
+    },
+    {
+      "check": "Аудит входа: хорошие дни проходят",
+      "ok": true,
+      "detail": {
+        "2026-12-20": 0.0,
+        "2026-12-22": 0.0,
+        "2026-12-23": 0.0,
+        "2026-12-24": 0.0
+      }
+    },
+    {
+      "check": "Аудит результата: провал объёма (день 22)",
+      "ok": true,
+      "detail": {
+        "rows": 232222,
+        "reference_rows": 779206,
+        "ratio": 0.298
+      }
+    },
+    {
+      "check": "Аудит результата: висячие ссылки = журнал генератора (день 23)",
+      "ok": true,
+      "detail": {
+        "no_article": 39203,
+        "truth": 39203,
+        "pct": 5.044
+      }
+    },
+    {
+      "check": "Публикация: строк в витрине = строк в staging = строк на входе",
+      "ok": true,
+      "detail": {
+        "2026-12-20": [
+          779206,
+          779206,
+          779206
+        ],
+        "2026-12-24": [
+          779206,
+          779206,
+          779206
+        ]
+      }
+    },
+    {
+      "check": "Online Observer: наблюдение записано для всех 5 дней, и для упавших тоже",
+      "ok": true,
+      "detail": {
+        "2026-12-20": 779206,
+        "2026-12-21": 0,
+        "2026-12-22": 232222,
+        "2026-12-23": 777275,
+        "2026-12-24": 779206
+      }
+    },
+    {
+      "check": "Constraints Enforcer: 7 ограничений CHECK, повтор ничего не добавляет",
+      "ok": true,
+      "detail": {
+        "checks": [
+          "device_type_known",
+          "event_id_present",
+          "event_time_present",
+          "event_time_sane",
+          "event_type_known",
+          "user_id_positive",
+          "user_id_present"
+        ],
+        "version": [
+          30,
+          30
+        ]
+      }
+    },
+    {
+      "check": "Constraints Enforcer: каждый пакет с одной плохой строкой отклонён целиком",
+      "ok": true,
+      "detail": [
+        [
+          "event_id_present",
+          "event_id_present",
+          "DELTA_VIOLATE_CONSTRAINT_WITH_VALUES"
+        ],
+        [
+          "event_time_present",
+          "event_time_sane",
+          "DELTA_VIOLATE_CONSTRAINT_WITH_VALUES"
+        ],
+        [
+          "user_id_present",
+          "user_id_present",
+          "DELTA_VIOLATE_CONSTRAINT_WITH_VALUES"
+        ],
+        [
+          "event_type_known",
+          "event_type_known",
+          "DELTA_VIOLATE_CONSTRAINT_WITH_VALUES"
+        ],
+        [
+          "user_id_positive",
+          "user_id_positive",
+          "DELTA_VIOLATE_CONSTRAINT_WITH_VALUES"
+        ],
+        [
+          "event_time_sane",
+          "event_time_sane",
+          "DELTA_VIOLATE_CONSTRAINT_WITH_VALUES"
+        ],
+        [
+          "device_type_known",
+          "device_type_known",
+          "DELTA_VIOLATE_CONSTRAINT_WITH_VALUES"
+        ]
+      ]
+    },
+    {
+      "check": "Constraints Enforcer у продюсера: отклонено = битых в журнале, в топике = отправлено",
+      "ok": true,
+      "detail": {
+        "rejected": 2006,
+        "malformed": 2006,
+        "sent": 97994,
+        "topic": 97994
+      }
+    },
+    {
+      "check": "Реестр схем: матрица совместимости как в таблице 9.1",
+      "ok": true,
+      "detail": {
+        "v2_add_optional": [
+          true,
+          true,
+          true
+        ],
+        "add_required": [
+          false,
+          true,
+          false
+        ],
+        "drop_field": [
+          true,
+          false,
+          false
+        ],
+        "v3_rename_type": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "check": "Реестр схем: v3 отклонена с 409, версий осталось две",
+      "ok": true,
+      "detail": [
+        [
+          "v1",
+          200
+        ],
+        [
+          "v2_add_optional",
+          200
+        ],
+        [
+          "v3_rename_type",
+          409
+        ]
+      ]
+    },
+    {
+      "check": "Delta: лишняя колонка, смена типа и переименование отклонены; mergeSchema и пропуск колонки — нет",
+      "ok": true,
+      "detail": {
+        "extra_column": "отклонено",
+        "extra_with_merge": "записано",
+        "type_change": "отклонено",
+        "rename": "отклонено",
+        "missing_column": "записано"
+      }
+    },
+    {
+      "check": "Offline Observer: первый запуск видит все коммиты витрины, второй — ни одного",
+      "ok": true,
+      "detail": {
+        "first": [
+          0,
+          32,
+          33
+        ],
+        "second": 0
+      }
+    },
+    {
+      "check": "Offline Observer: последняя публикация каждого дня найдена по userMetadata, строки = витрине",
+      "ok": true,
+      "detail": [
+        [
+          "2026-12-20",
+          "day-2026-12-20",
+          779206,
+          510.3
+        ],
+        [
+          "2026-12-24",
+          "day-2026-12-24",
+          779206,
+          26.3
+        ]
+      ]
+    }
+  ],
+  "passed": 16,
+  "total": 16
+}

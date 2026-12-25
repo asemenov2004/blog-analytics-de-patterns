@@ -1,0 +1,16 @@
+{
+  "records": 100000,
+  "malformed": 2006,
+  "validation": {
+    "rejected": 2006,
+    "by_rule": {
+      "json": 391,
+      "event_time": 845,
+      "event_id": 366,
+      "user_id": 404
+    },
+    "sent": 97994
+  },
+  "send_s": 4.05,
+  "topic_messages": 97994
+}
