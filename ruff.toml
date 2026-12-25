@@ -4,7 +4,15 @@ extend-exclude = ["reports/lib/meta.py"]
 
 [lint]
 select = ["E", "F", "W", "I", "B", "UP"]
-ignore = ["B905"]  # zip без strict — осознанно, длины совпадают по построению
+ignore = ["B905"]  # zip без strict - осознанно, длины совпадают по построению
 
 [lint.isort]
-known-first-party = ["blogsim", "docx_report", "meta", "common", "lab_common"]
+known-first-party = ["blogsim", "docx_report", "meta", "common", "lab_common", "benchkit", "charts", "collect_results", "af"]
+
+[lint.per-file-ignores]
+# в образе Spark Python 3.10: datetime.UTC там нет
+"pipelines/spark/**" = ["UP017"]
+# тексты отчётов длинными строками
+"reports/*/make_report.py" = ["E501"]
+# функции вызываются в той же итерации цикла
+"pipelines/spark/idempotency/bench_overwrite.py" = ["B023", "E501"]

@@ -1,0 +1,20 @@
+  "seed": 42,
+  "topic": "lab04_events",
+  "records": 202654,
+  "original_records": 202654,
+  "first_arrival": "2026-12-18T00:00:00.499Z",
+  "last_arrival": "2026-12-18T00:39:59.985Z",
+  "schema_versions": {
+    "2": 202654
+  },
+  "defects": {},
+  "partition_defects": [],
+  "visits_by_event_hour": {
+    "2026-12-18T00": 202654
+  },
+  "send_s": 8.615,
+  "ads": {
+    "topic": "lab04_events",
+    "impressions": 46562
+  }
+}

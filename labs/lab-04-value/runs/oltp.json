@@ -1,0 +1,11 @@
+{
+  "run_id": "lab04-oltp",
+  "mode": "oltp",
+  "ops": {
+    "update_article": 320,
+    "update_user": 1199,
+    "insert_user": 902,
+    "delete_user": 158,
+    "insert_article": 421
+  }
+}

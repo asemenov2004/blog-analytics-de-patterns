@@ -1,0 +1,173 @@
+{
+  "batch": {
+    "records": 1560471,
+    "orphan_article": 7772
+  },
+  "checks": [
+    {
+      "check": "SCD2: первый снимок — по одной версии на пользователя",
+      "ok": true,
+      "detail": [
+        11797,
+        11797
+      ]
+    },
+    {
+      "check": "SCD2: второй снимок добавил версии изменённых и новых",
+      "ok": true,
+      "detail": {
+        "new_users": 897,
+        "changed": 1057,
+        "deleted": 153,
+        "versions_total": 13751,
+        "users_with_history": 1057
+      }
+    },
+    {
+      "check": "SCD2: повтор того же снимка ничего не меняет",
+      "ok": true,
+      "detail": {
+        "new_users": 0,
+        "changed": 0,
+        "deleted": 0,
+        "versions_total": 13751
+      }
+    },
+    {
+      "check": "Static Joiner: висячие ссылки = журнал генератора",
+      "ok": true,
+      "detail": {
+        "no_article": 3980,
+        "truth_orphans_in_day": 3980,
+        "orphans_not_in_truth": 0
+      }
+    },
+    {
+      "check": "Static Joiner: справочник статей рассылается (BroadcastHashJoin)",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "Static Joiner: повтор дня после изменений (SCD2) — тот же результат",
+      "ok": true,
+      "detail": [
+        "f3f6fd8250d816e2",
+        "f3f6fd8250d816e2",
+        "f3f6fd8250d816e2"
+      ]
+    },
+    {
+      "check": "Static Joiner: текущая версия вместо SCD2 — результат другой",
+      "ok": true,
+      "detail": {
+        "no_user_scd2": 28590,
+        "no_user_current": 38279
+      }
+    },
+    {
+      "check": "Metadata Decorator: userMetadata в коммите Delta",
+      "ok": true,
+      "detail": [
+        {
+          "job_version": "lab04-1.0",
+          "run_id": "demo-1",
+          "users_mode": "scd2",
+          "loaded_at": "2026-12-18T16:07:08+00:00"
+        },
+        {
+          "job_version": "lab04-1.0",
+          "run_id": "scheduled__2026-12-18T00_00_00+00_00",
+          "users_mode": "scd2",
+          "loaded_at": "2026-12-18T16:14:03+00:00"
+        }
+      ]
+    },
+    {
+      "check": "Distributed Aggregator: сумма куба = строкам витрины за двое суток",
+      "ok": true,
+      "detail": [
+        1560467,
+        1560467,
+        1560467
+      ]
+    },
+    {
+      "check": "Distributed Aggregator: в плане Exchange и частичная агрегация",
+      "ok": true,
+      "detail": [
+        "*(3) HashAggregate(keys=[date#16, country#14, device_type#9, category#12], functions=[count(1), count(distinct user_id#3L)], output=[date#16, country#14, device_type#9, category#12, visits#52L, users#53L])",
+        "+- Exchange hashpartitioning(date#16, country#14, device_type#9, category#12, 200), ENSURE_REQUIREMENTS, [plan_id=336]",
+        "+- *(2) HashAggregate(keys=[date#16, country#14, device_type#9, category#12], functions=[merge_count(1), partial_count(distinct user_id#3L)], output=[date#16, country#14, device_type#9, category#12, count#1778L, count#1781L])"
+      ]
+    },
+    {
+      "check": "Перекос: соление выравнивает задачи, результаты трёх способов совпадают",
+      "ok": true,
+      "detail": {
+        "no_combiner": 5.28,
+        "salted": 2.2,
+        "partial": 1.05
+      }
+    },
+    {
+      "check": "Dynamic Joiner: визитов и показов в топике = в журнале генератора",
+      "ok": true,
+      "detail": [
+        202654,
+        202654,
+        46562,
+        46562
+      ]
+    },
+    {
+      "check": "Dynamic Joiner: водяной знак 5 мин находит все пары",
+      "ok": true,
+      "detail": {
+        "pairs_correct": 46562,
+        "truth_pairs": 46562,
+        "match_pct": 100.0,
+        "pairs_wrong": 973
+      }
+    },
+    {
+      "check": "Dynamic Joiner: водяной знак 1 мин — меньше пар и меньше состояние",
+      "ok": true,
+      "detail": {
+        "match_pct": [
+          39.05,
+          100.0
+        ],
+        "state_rows": [
+          15453,
+          37114
+        ]
+      }
+    },
+    {
+      "check": "Metadata Decorator: каждое сообщение с заголовками, пакетов столько же, сколько микропакетов",
+      "ok": true,
+      "detail": {
+        "messages": 202654,
+        "input_messages": 202654,
+        "with_job_version": 202654,
+        "batches": 11
+      }
+    },
+    {
+      "check": "Local Aggregator: пользователь ровно в одном разделе Kafka",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "check": "Local Aggregator: без Exchange и без перемешивания, результат = groupBy",
+      "ok": true,
+      "detail": {
+        "local_shuffle": 0,
+        "distributed_shuffle": 4705598,
+        "users": 9924
+      }
+    }
+  ],
+  "passed": 17,
+  "total": 17
+}

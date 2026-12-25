@@ -75,7 +75,7 @@ def test_defect_rates_close_to_config():
     share = lambda kind: sum(kind in r.defects for r in originals) / n * 100  # noqa: E731
     assert abs(sum("duplicate" in r.defects for r in recs) / n * 100 - 5) < 1
     assert abs(share("malformed") - 2) < 0.6
-    # late в окне [start, end) частично не долетает — проверяем снизу и сверху мягко
+    # late в окне [start, end) частично не долетает - проверяем снизу и сверху мягко
     assert 1.5 < share("late") < 3.6
 
 
@@ -106,7 +106,7 @@ def test_schema_versions_switch_by_arrival():
     recs = records(cfg, 1.5)
     for r in recs:
         p = json.loads(r.value)
-        if "duplicate" in r.defects:  # повторная отправка тех же байтов — версия оригинала
+        if "duplicate" in r.defects:  # повторная отправка тех же байтов - версия оригинала
             continue
         offset = r.arrival - START
         expected = 1 if offset < 1800 else 2 if offset < 3600 else 3
@@ -193,3 +193,41 @@ def test_orphan_articles_never_collide_with_catalog():
     model = TrafficModel(cfg, START, random.Random(cfg.seed))
     orphans = [v.article_id for v in model.visits(START + HOUR) if "orphan_article" in v.defects]
     assert orphans and min(orphans) > cfg.catalog.articles + 1_000_000
+
+
+# ------------------------------------------------------------------ показы рекламы (лаба 4)
+def test_ad_impressions_window_lag_and_order():
+    from datetime import datetime
+
+    from blogsim.ads import AdServer
+
+    cfg = load_config(overrides=["ads.share_pct=30", "defects.malformed_pct=0", "defects.bots_pct=0",
+                                 "defects.duplicates_pct=0"])
+    ads = AdServer(cfg)
+    visits = {}
+    for rec in records(cfg, 0.5):
+        ads.on_visit(rec)
+        visits[rec.event_id] = json.loads(rec.value)
+    imps = list(ads.due(None))
+    page_views = sum(1 for v in visits.values() if v["event_type"] == "page_view")
+    assert 0.25 < len(imps) / page_views < 0.35
+    assert all(a.arrival <= b.arrival for a, b in zip(imps, imps[1:]))
+    for imp in imps:
+        ad, v = json.loads(imp.value), visits[imp.visit_event_id]
+        assert (ad["user_id"], ad["article_id"]) == (v["user_id"], v["article_id"])
+        shown = datetime.fromisoformat(ad["display_time"]).timestamp()
+        seen = datetime.fromisoformat(v["event_time"]).timestamp()
+        assert 0 <= shown - seen <= cfg.ads.max_display_delay_s + 0.001
+        assert 0 <= imp.arrival - shown <= cfg.ads.lag_max_s + 0.001
+
+
+# ------------------------------------------------------------------ контракт продюсера (лаба 5)
+def test_validate_rejects_exactly_malformed():
+    from blogsim.validate import validate
+
+    cfg = load_config(overrides=["defects.malformed_pct=5", "schema.changes=[{at_min: 30, version: 3}]"])
+    recs = records(cfg, 1.0)
+    bad = [r for r in recs if validate(r.value)]
+    malformed = [r for r in recs if "malformed" in r.defects]
+    assert len(malformed) > 100
+    assert {r.seq for r in bad} == {r.seq for r in malformed}

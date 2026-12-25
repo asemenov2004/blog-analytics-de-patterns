@@ -6,7 +6,7 @@
   blogsim oltp --ops 500 --per-second 5     поток изменений в Postgres
   blogsim provider [--no-event]             снимок справочника устройств + событие о публикации
 
-Журнал дефектов (ground truth) — в бакет truth (или --out dir:<путь> для локального прогона).
+Журнал дефектов (ground truth) - в бакет truth (или --out dir:<путь> для локального прогона).
 """
 from __future__ import annotations
 
@@ -17,10 +17,12 @@ import sys
 import time
 from datetime import UTC, datetime
 
+from .ads import AdServer
 from .config import Config, Connections, load_config
-from .delivery import Delivery
+from .delivery import Delivery, Record
 from .sim import TrafficModel
 from .sinks import DirStorage, KafkaSink, PartitionedSink, S3Storage, TruthLog
+from .validate import validate
 
 
 def s3_client(conn: Connections):
@@ -123,22 +125,55 @@ def cmd_stream(cfg: Config, conn: Connections, args) -> dict:
     truth = TruthLog(truth_storage, run_id, {"mode": "stream", "start": start, "speed": args.speed,
                                              "minutes": args.minutes, "seed": cfg.seed,
                                              "topic": cfg.storage.visits_topic})
-    sink = KafkaSink(Producer({"bootstrap.servers": conn.kafka_bootstrap, "linger.ms": 50}),
-                     cfg.storage.visits_topic)
+    producer = Producer({"bootstrap.servers": conn.kafka_bootstrap, "linger.ms": 50})
+    sink = KafkaSink(producer, cfg.storage.visits_topic)
+    # второй поток (лаба 4): показы рекламы после части просмотров, доставка с отставанием
+    ads = AdServer(cfg) if cfg.ads.share_pct > 0 else None
+    ads_sink = KafkaSink(producer, cfg.ads.topic) if ads else None
+
+    def pace(arrival: float) -> None:
+        wait = wall0 + (arrival - start) / args.speed - time.time()
+        if wait > 0:
+            time.sleep(wait)
+
+    def flush_ads(until: float | None) -> None:
+        for imp in ads.due(until):
+            pace(imp.arrival)
+            ads_sink.write(Record(0, imp.arrival, imp.arrival, imp.key, imp.value, None, 0, (), {}))
+
+    rejected: dict[str, int] = {}
+    t_send = time.perf_counter()
     try:
         for rec in delivery.records(end, drain=False):
-            wait = wall0 + (rec.arrival - start) / args.speed - time.time()
-            if wait > 0:
-                time.sleep(wait)
-            sink.write(rec)
+            if ads:
+                flush_ads(rec.arrival)
+            pace(rec.arrival)
+            if args.validate and (rule := validate(rec.value)):  # лаба 5: контракт проверяется до отправки
+                rejected[rule] = rejected.get(rule, 0) + 1
+            else:
+                sink.write(rec)
             truth.add(rec)
+            if ads:
+                ads.on_visit(rec)
             if args.limit and truth.records >= args.limit:  # замеры: ровно N доставок
                 break
+        if ads:
+            flush_ads(None)  # показы к уже доставленным визитам
     except KeyboardInterrupt:
         print("остановлено, сохраняю журнал", file=sys.stderr)
     finally:
         sink.close()
-    return truth.close()
+    send_s = round(time.perf_counter() - t_send, 3)
+    summary = truth.close()
+    summary["send_s"] = send_s
+    if args.validate:
+        summary["validation"] = {"rejected": sum(rejected.values()), "by_rule": rejected,
+                                 "sent": summary["records"] - sum(rejected.values())}
+    if ads:
+        truth_storage.put(f"runs/{run_id}/ads.jsonl", b"\n".join(ads.truth) + b"\n")
+        summary["ads"] = {"topic": cfg.ads.topic, "impressions": len(ads.truth)}
+    truth_storage.put(f"runs/{run_id}/summary.json", json.dumps(summary, ensure_ascii=False, indent=2).encode())
+    return summary
 
 
 def cmd_oltp(cfg: Config, conn: Connections, args) -> dict:
@@ -198,6 +233,7 @@ def build_parser() -> argparse.ArgumentParser:
     st.add_argument("--speed", type=float, default=1.0, help="ускорение модельного времени")
     st.add_argument("--start", help="начало модельного времени, ISO 8601 (по умолчанию — сейчас)")
     st.add_argument("--limit", type=int, help="остановиться после N доставленных сообщений")
+    st.add_argument("--validate", action="store_true", help="проверять контракт визита до отправки (лаба 5)")
     st.set_defaults(func=cmd_stream)
 
     ol = sub.add_parser("oltp", parents=[common], help="поток изменений в Postgres")

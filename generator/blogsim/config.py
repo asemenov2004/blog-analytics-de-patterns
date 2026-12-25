@@ -95,6 +95,15 @@ class Provider:
 
 
 @dataclass
+class Ads:
+    share_pct: float           # доля page_view, после которых показывается реклама (только stream)
+    max_display_delay_s: float
+    lag_max_s: float           # поток показов отстаёт от потока визитов на [0, lag_max_s]
+    ads: int                   # число рекламных объявлений
+    topic: str
+
+
+@dataclass
 class Config:
     seed: int
     catalog: Catalog
@@ -103,6 +112,7 @@ class Config:
     schema: Schema
     storage: Storage
     provider: Provider
+    ads: Ads
 
 
 @dataclass
