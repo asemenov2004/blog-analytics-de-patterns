@@ -1,6 +1,6 @@
 -- Лаба 3 (идемпотентность): роли и служебные таблицы в базе dwh. Скрипт идемпотентный.
--- dwh_loader — загрузчик без прав суперпользователя: может только создавать таблицы в схеме dwh.
--- dwh_archive — владелец «замороженных» версий (Proxy), войти под ней нельзя.
+-- dwh_loader - загрузчик без прав суперпользователя: может только создавать таблицы в схеме dwh.
+-- dwh_archive - владелец «замороженных» версий (Proxy), войти под ней нельзя.
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'dwh_loader') THEN
@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS dwh.load_audit (
     loaded_at  timestamptz NOT NULL DEFAULT now()
 );
 
--- Keyed Idempotency: ключ строки — сама сущность (статья, начало окна)
+-- Keyed Idempotency: ключ строки - сама сущность (статья, начало окна)
 CREATE TABLE IF NOT EXISTS dwh.article_windows (
     article_id   integer     NOT NULL,
     window_start timestamptz NOT NULL,

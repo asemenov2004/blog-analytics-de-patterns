@@ -1,14 +1,14 @@
 """Интеграторы запоздалых данных (гл. 3): почасовая витрина визитов из лабы 2.
 
-visits_stats_static  — Static Late Data Integrator (с. 83): после текущего часа каждый запуск
+visits_stats_static  - Static Late Data Integrator (с. 83): после текущего часа каждый запуск
                         перерабатывает фиксированное окно LOOKBACK часов назад (Dynamic Task Mapping,
-                        примеры 3.12–3.14). Опоздания старше окна теряются — это свойство паттерна.
-visits_stats_dynamic — Dynamic Late Data Integrator (с. 88): таблица состояний разделов говорит,
+                        примеры 3.12–3.14). Опоздания старше окна теряются - это свойство паттерна.
+visits_stats_dynamic - Dynamic Late Data Integrator (с. 88): таблица состояний разделов говорит,
                         какие часы получили опоздавшие записи после последней обработки; перерабатываются
-                        только они. Генератор списка — depends_on_past=True (пример 3.20).
+                        только они. Генератор списка - depends_on_past=True (пример 3.20).
 
 Час закрывается, когда watermark (5 минут) гарантированно прошёл его конец: cutoff = конец интервала
-+ 11 минут. Все задачи читают только записи, доставленные до cutoff, — поэтому бэкфилл задним числом
++ 11 минут. Все задачи читают только записи, доставленные до cutoff, - поэтому бэкфилл задним числом
 ведёт себя так же, как ежечасные запуски в реальном времени.
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ CUTOFF = "{{ (data_interval_end + macros.timedelta(minutes=11)).isoformat() }}"
 # Демо-период данных лабы (blogsim stream --start 2026-11-27T00:00Z, 5 модельных часов). end_date не даёт
 # планировщику запустить прогон «на сейчас»: иначе динамический интегратор пометил бы все разделы обработанными.
 COMMON = {"schedule": HOURLY, "start_date": datetime(2026, 11, 27), "end_date": datetime(2026, 11, 27, 6),
-          "catchup": False, "max_active_runs": 1}  # Delta на S3 — один писатель, ADR-0005
+          "catchup": False, "max_active_runs": 1}  # Delta на S3 - один писатель, ADR-0005
 
 
 def stats_args(table: str, hour: datetime, cutoff: datetime, with_late: bool) -> str:

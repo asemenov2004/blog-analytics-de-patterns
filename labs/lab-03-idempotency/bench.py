@@ -8,7 +8,7 @@ B. Postgres: очистка одних суток перед перезагру�
    TRUNCATE/DROP идут в транзакции с ROLLBACK, данные не теряются; после DELETE сутки возвращаются INSERT'ом.
    Перед замерами таблица прогревается чтением, перед каждым DELETE делается CHECKPOINT, коннектор
    Debezium на время замера остановлен.
-Объём — в байтах (сырой JSON в landing, размер Delta-таблицы, размер таблицы Postgres) и в строках.
+Объём - в байтах (сырой JSON в landing, размер Delta-таблицы, размер таблицы Postgres) и в строках.
 
 python labs/lab-03-idempotency/bench.py                 # всё, ~1,5 часа
 python labs/lab-03-idempotency/bench.py --skip-delta    # только Postgres
@@ -117,7 +117,8 @@ def main() -> None:
     p.add_argument("--out", type=Path, default=HERE / "bench.json")
     args = p.parse_args()
     res = json.loads(args.out.read_text(encoding="utf-8")) if args.out.exists() else {}
-    res["setup"] = {"spark": "local[2], driver 2g", "postgres": "16.15, настройки по умолчанию, Debezium остановлен на время замера",
+    res["setup"] = {"spark": "local[2], driver 2g",
+                    "postgres": "16.15, настройки по умолчанию, Debezium остановлен на время замера",
                     "repeats": args.repeats, "pg_repeats": args.pg_repeats}
     if not args.skip_delta:
         res["delta"] = spark("idempotency/bench_overwrite.py", "--hours", *map(str, args.hours),

@@ -6,7 +6,7 @@
 В книге примеры на Spark и Flink. Держать два движка на 16 ГБ дорого, а PyFlink неудобен.
 
 ## Решение
-Batch и streaming делаются на Spark (Structured Streaming). Flink — только если какой-то паттерн
+Batch и streaming делаются на Spark (Structured Streaming). Flink - только если какой-то паттерн
 без него не показать. Пока таких нет.
 
 ## Последствия

@@ -65,7 +65,7 @@ def save(name: str, data) -> None:
 def xcom(dag: str, run_id: str, task: str):
     try:
         return af.xcom(dag, run_id, task)
-    except Exception:  # noqa: BLE001 — у упавшей или пропущенной задачи XCom нет
+    except Exception:  # noqa: BLE001 - у упавшей или пропущенной задачи XCom нет
         return None
 
 
@@ -109,7 +109,8 @@ def check_merger() -> None:
 
 def provider_keys() -> list[str]:
     s3 = s3_client(Connections())
-    keys = [o["Key"] for page in s3.get_paginator("list_objects_v2").paginate(Bucket="landing", Prefix="providers/devices/")
+    keys = [o["Key"] for page in s3.get_paginator("list_objects_v2").paginate(
+                Bucket="landing", Prefix="providers/devices/")
             for o in page.get("Contents", []) if o["Key"].endswith("devices.jsonl")]
     return sorted(keys)[-3:]
 

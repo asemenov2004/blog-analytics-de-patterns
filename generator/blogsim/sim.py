@@ -1,8 +1,8 @@
 """Модель трафика: сессии пользователей → «чистые» визиты в порядке event_time.
 
-Начала сессий — пуассоновский поток. Внутри сессии события идут с экспоненциальными
+Начала сессий - пуассоновский поток. Внутри сессии события идут с экспоненциальными
 интервалами, не больше max_gap_s (меньше таймаута сессии), так что границы сессий
-восстанавливаются однозначно. Время — float-секунды UNIX.
+восстанавливаются однозначно. Время - float-секунды UNIX.
 """
 from __future__ import annotations
 
@@ -142,7 +142,7 @@ class TrafficModel:
         return v
 
     def visits(self, end: float | None = None) -> Iterator[Visit]:
-        """Визиты в порядке event_time на [start, end). end=None — бесконечно."""
+        """Визиты в порядке event_time на [start, end). end=None - бесконечно."""
         rate = self.cfg.traffic.sessions_per_minute / 60
         next_start = self.start + self.rng.expovariate(rate)
         heap: list[tuple[float, int, _Session, bool]] = []

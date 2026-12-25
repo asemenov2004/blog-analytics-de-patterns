@@ -1,11 +1,11 @@
-# Blog Analytics — паттерны инженерии данных
+# Blog Analytics: паттерны инженерии данных
 
 Лабораторные по дисциплине «Технологии коллективной разработки» на материале книги
 Б. Конечны «Инженерия данных. Паттерны проектирования» (Алист, 2026; ориг. *Data Engineering Design Patterns*, O'Reilly, 2025).
 
-Один проект на весь курс — платформа аналитики блогов (сценарий из гл. 1 книги).
+Один проект на весь курс: платформа аналитики блогов (сценарий из гл. 1 книги).
 Каждая лаба реализует паттерны одной главы поверх того, что уже построено.
-План, порядок лаб и покрытие паттернов — [docs/plan.md](docs/plan.md), решения по стеку — [docs/adr/](docs/adr/).
+Список лаб и паттернов: [docs/plan.md](docs/plan.md), решения по стеку: [docs/adr/](docs/adr/).
 
 ## Стенд
 
@@ -21,14 +21,14 @@
 | Airflow 3.3.2 (+ trigger-listener) | `airflow` | http://localhost:18088 (admin / admin) |
 | Kafka Connect + Debezium 3.6.2 | `cdc` | `http://localhost:18083` |
 
-Логины и пароли — dev-значения по умолчанию (см. [docker/.env.example](docker/.env.example)).
+Логины и пароли - dev-значения по умолчанию (см. [docker/.env.example](docker/.env.example)).
 
 ### Запуск
 
 Требуется Docker Desktop с WSL2. Под стенд нужно 6+ ГБ свободной памяти.
 
 Образ Spark собирается с jar'ами из [docker/spark/jars.sha1](docker/spark/jars.sha1). Из РФ Maven Central
-отдаёт около 65 КБ/с, поэтому jar'ы лучше положить в `docker/spark/jars/` заранее (ссылки —
+отдаёт около 65 КБ/с, поэтому jar'ы лучше положить в `docker/spark/jars/` заранее (ссылки -
 `docker/spark/jars/URLS.txt`). Чего там нет, сборка докачает сама. SHA-1 проверяется в обоих случаях.
 
 ```bash
@@ -38,7 +38,7 @@ docker compose -f docker/compose.yml run --rm generator batch --start 2026-10-01
 docker compose -f docker/compose.yml run --rm spark spark-submit /opt/pipelines/spark/smoke/delta_s3_smoke.py
 ```
 
-Остановить стенд с сохранением данных — `down`, сбросить всё — `down -v`:
+Остановить стенд с сохранением данных - `down`, сбросить всё - `down -v`:
 
 ```bash
 docker compose -f docker/compose.yml --profile core --profile spark down
@@ -46,15 +46,17 @@ docker compose -f docker/compose.yml --profile core --profile spark down
 
 > **Git Bash на Windows** переписывает аргументы, похожие на абсолютные пути (`/app/...`).
 > Пути к конфигам генератора передавай относительно `/app`, например `--config config/stream-demo.yaml`.
-> Для `spark-submit /opt/...` это не мешает: MSYS не трогает пути, которых нет в Windows. Если тронет — `MSYS_NO_PATHCONV=1`.
+> Для `spark-submit /opt/...` это не мешает: MSYS не трогает пути, которых нет в Windows. Если тронет - `MSYS_NO_PATHCONV=1`.
 
 ## Лабы
 
-| № | Тема | Статус |
-|---|---|---|
-| 0 | Стенд, генератор, процесс | ✅ `lab-00` |
-| 1 | [Приём данных (гл. 2)](labs/lab-01-ingestion/) | ✅ |
-| 2 | [Обработка ошибок (гл. 3)](labs/lab-02-errors/) | ✅ |
+| № | Тема | Код и запуск | Отчёт |
+|---|---|---|---|
+| 1 | Приём данных (гл. 2) | [lab-01-ingestion](labs/lab-01-ingestion/) | [reports/lab-01](reports/lab-01) |
+| 2 | Обработка ошибок (гл. 3) | [lab-02-errors](labs/lab-02-errors/) | [reports/lab-02](reports/lab-02) |
+| 3 | Идемпотентность (гл. 4) | [lab-03-idempotency](labs/lab-03-idempotency/) | [reports/lab-03](reports/lab-03) |
+| 4 | Ценность данных (гл. 5) | [lab-04-value](labs/lab-04-value/) | [reports/lab-04](reports/lab-04) |
+| 5 | Качество данных (гл. 9) | [lab-05-quality](labs/lab-05-quality/) | [reports/lab-05](reports/lab-05) |
 
 ## Генератор `blogsim`
 
@@ -64,7 +66,7 @@ docker compose -f docker/compose.yml --profile core --profile spark down
 |---|---|
 | `bootstrap` | бакеты S3, топики, сидинг Postgres. Повторный запуск безопасен |
 | `batch --start ... --hours N` | JSONL по часам доставки `landing/visits/date=/hour=` + `_SUCCESS` |
-| `stream --minutes N [--speed K] [--start ISO]` | визиты в топик `visits` в темпе модельного времени (можно начать в прошлом), ключ — `user_id` |
+| `stream --minutes N [--speed K] [--start ISO]` | визиты в топик `visits` в темпе модельного времени (можно начать в прошлом), ключ - `user_id` |
 | `oltp --ops N --per-second R` | вставки, обновления и удаления в `users` / `articles` |
 | `provider` | снимок справочника устройств «внешнего поставщика» + событие в `provider_events` |
 
@@ -89,8 +91,7 @@ python -m venv .venv
 .venv/Scripts/python -m pytest generator/tests -q
 ```
 
-Процесс: ветка `lab-NN-<тема>` → PR по [шаблону](.github/pull_request_template.md) → CI (ruff, pytest,
-проверка compose) → merge → тег `lab-NN`.
+Каждая лаба делается в своей ветке `lab-NN-<тема>`, готовое попадает в `main`. CI проверяет ruff, pytest и compose.
 
 ## Отчёты
 
@@ -104,10 +105,10 @@ python -m venv .venv
 ## Структура
 
 ```
-docker/        compose.yml (профили), образы Spark и генератора, init Postgres
-generator/     blogsim: генератор данных + тесты
-pipelines/     spark/ (джобы по главам), далее airflow/, dbt/
-labs/          lab-NN-<тема>/: README, demo-сценарий, results.json
-reports/       lib/ (общая сборка docx), lab-NN/make_report.py
+docker/        compose.yml (профили), образы Spark, Airflow и генератора, init Postgres
+generator/     blogsim: генератор данных и тесты
+pipelines/     spark/ (задания по главам), airflow/dags/, trigger_listener/
+labs/          lab-NN-<тема>/: README, demo.sh, замеры bench.py, результаты
+reports/       отчёты .docx и скрипты их сборки
 docs/          plan.md, adr/
 ```

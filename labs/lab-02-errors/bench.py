@@ -1,12 +1,12 @@
 """Замеры лабы 2: как объём данных и размер батча влияют на скорость обработки.
 
 A. Объём: N из --sizes, батч --batch, по --repeats повторов (медиана, min, max).
-B. Размер батча: N = --batch-n, батч из --batch-sizes. Крупнее батч — выше скорость, но водяной знак
+B. Размер батча: N = --batch-n, батч из --batch-sizes. Крупнее батч - выше скорость, но водяной знак
    отстаёт на длину батча, и часть опоздавших принимается за своевременные: меряем и это.
 
 Для каждого N генератор один раз заливает свой топик bench_<N> (ровно N доставок, свой журнал
-дефектов). Каждый прогон задания — свой checkpoint и свои таблицы (lake/errors_bench/...), поэтому
-повторы читают одни и те же данные с нуля. Время — от старта стрима до его остановки, без запуска JVM.
+дефектов). Каждый прогон задания - свой checkpoint и свои таблицы (lake/errors_bench/...), поэтому
+повторы читают одни и те же данные с нуля. Время - от старта стрима до его остановки, без запуска JVM.
 
 python labs/lab-02-errors/bench.py                    # всё, ~45 минут
 python labs/lab-02-errors/bench.py --sizes 25000 --repeats 1 --batch-sizes 5000   # быстрый прогон
@@ -47,7 +47,7 @@ def result(text: str) -> dict:
 
 
 def expected_late(run_id: str) -> int:
-    """Опоздавшие по журналу генератора — с тем же приоритетом исходов, что в обработке."""
+    """Опоздавшие по журналу генератора - с тем же приоритетом исходов, что в обработке."""
     body = s3_client(Connections()).get_object(Bucket="truth", Key=f"runs/{run_id}/defects.jsonl")["Body"].read()
     n = 0
     for line in body.decode().splitlines():
@@ -57,9 +57,9 @@ def expected_late(run_id: str) -> int:
 
 
 def ensure_topic(n: int) -> dict:
-    """Топик bench_<n> с ровно n сообщениями; генерация один раз, журнал — runs/bench-<n>."""
+    """Топик bench_<n> с ровно n сообщениями; генерация один раз, журнал - runs/bench-<n>."""
     topic, run_id = f"bench_{n}", f"bench-{n}"
-    try:  # журнал генератора пишется в конце: нет журнала — значит, прошлая генерация оборвалась
+    try:  # журнал генератора пишется в конце: нет журнала - значит, прошлая генерация оборвалась
         s3_client(Connections()).head_object(Bucket="truth", Key=f"runs/{run_id}/summary.json")
     except Exception:  # noqa: BLE001
         subprocess.run([*DC, "exec", "-T", "redpanda", "rpk", "topic", "delete", topic], capture_output=True, env=ENV)
@@ -109,7 +109,7 @@ def main() -> None:
                    help="дозамер: заменить в --out только перемеренные объёмы и размеры батча")
     args = p.parse_args()
 
-    # стенд должен быть healthy, иначе генератор не допишет журнал (pg-init — разовый, его не ждём)
+    # стенд должен быть healthy, иначе генератор не допишет журнал (pg-init - разовый, его не ждём)
     sh("--profile", "core", "up", "-d", "--wait", "postgres", "redpanda", "seaweedfs")
     need = set(args.sizes) | ({args.batch_n} if args.batch_sizes else set())
     topics = {n: ensure_topic(n) for n in sorted(need)}

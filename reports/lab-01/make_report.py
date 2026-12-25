@@ -1,7 +1,7 @@
 """Отчёт по лабораторной № 1 «Паттерны приёма данных» (гл. 2 книги Конечны).
 
-Цифры — из labs/lab-01-ingestion/results.json (реальный прогон demo.sh), листинги — из кода
-репозитория, скриншоты — reports/lab-01/img/*.png (снимаются shots.py).
+Цифры - из labs/lab-01-ingestion/results.json (реальный прогон demo.sh), листинги - из кода
+репозитория, скриншоты - reports/lab-01/img/*.png (снимаются shots.py).
 Запуск: python reports/lab-01/make_report.py
 """
 from __future__ import annotations

@@ -1,18 +1,18 @@
 """Обработка ошибок в потоке визитов (гл. 3): Dead-Letter, Filter Interceptor, Late Data Detector,
-Windowed Deduplicator, Checkpointer — в одном стриминговом задании Spark.
+Windowed Deduplicator, Checkpointer - в одном стриминговом задании Spark.
 
 Kafka (visits_lab02) → разбор → withWatermark → foreachBatch:
   1. Dead-Letter: запись, которую нельзя разобрать, уходит в Delta dead_letter и топик <topic>_dlq
      с исходным текстом, причиной и метаданными задания (Metadata Decorator). Если доля брака в батче
      выше порога, задание останавливается («Ошибка или отказ?», с. 68).
-  2. Filter Interceptor: каждое условие фильтра — отдельный флаг, по флагам считается статистика
+  2. Filter Interceptor: каждое условие фильтра - отдельный флаг, по флагам считается статистика
      на каждый батч (пример 3.24, вариант с CASE).
   3. Late Data Detector: watermark = MAX(event_time) − допустимая задержка. Spark поздние записи
-     молча отбрасывает (с. 78), поэтому значение watermark для батча берём из offset-лога checkpoint —
-     ровно то, которое Spark применил к этому батчу, — и складываем опоздавших в visits_late.
+     молча отбрасывает (с. 78), поэтому значение watermark для батча берём из offset-лога checkpoint -
+     ровно то, которое Spark применил к этому батчу, - и складываем опоздавших в visits_late.
   4. Windowed Deduplicator: ключи хранятся в Delta-таблице dedup_state (удалённое хранилище состояний,
-     с. 72–73) и удаляются, когда их время уходит за watermark — состояние не растёт бесконечно.
-  5. Checkpointer: прогресс чтения — checkpointLocation Spark. Повтор батча после сбоя не задваивает
+     с. 72–73) и удаляются, когда их время уходит за watermark - состояние не растёт бесконечно.
+  5. Checkpointer: прогресс чтения - checkpointLocation Spark. Повтор батча после сбоя не задваивает
      Delta-таблицы: запись идёт с txnAppId/txnVersion, состояние дедупликации учитывает номер батча.
 """
 import argparse
@@ -80,7 +80,7 @@ parsed = (spark.readStream.format("kafka")
                   j.schema_version.cast("int").alias("schema_version"))
           .withWatermark("event_time", args.watermark))
 
-# Dead-Letter: место сбоя — разбор; защитный механизм — if-else по результату разбора
+# Dead-Letter: место сбоя - разбор; защитный механизм - if-else по результату разбора
 DLQ_REASON = (F.when(~F.col("json_ok"), "invalid_json")
               .when(F.col("event_id").isNull(), "missing_event_id")
               .when(F.col("event_time_raw").isNull(), "missing_event_time")
@@ -88,7 +88,7 @@ DLQ_REASON = (F.when(~F.col("json_ok"), "invalid_json")
               .when(F.col("user_id").isNull(), "invalid_user_id")
               .when(F.col("article_id").isNull(), "invalid_article_id"))
 
-# Filter Interceptor: каждое условие — свой флаг; NULL — запись прошла все фильтры
+# Filter Interceptor: каждое условие - свой флаг; NULL - запись прошла все фильтры
 FILTER_FLAG = (F.when(F.lower(F.col("user_agent")).rlike("bot|python-requests"), "bot_user_agent")
                .when(F.col("known_article").isNull(), "unknown_article")
                .when(~F.col("schema_version").isin(1, 2), "unsupported_schema_version"))
@@ -151,7 +151,7 @@ def process(batch, batch_id: int) -> None:
     late = passed.where(F.col("event_time") < watermark)
     ontime = passed.where(F.col("event_time") >= watermark)
 
-    # 4. Windowed Deduplicator: внутри батча — первая доставка по offset, между батчами — по dedup_state
+    # 4. Windowed Deduplicator: внутри батча - первая доставка по offset, между батчами - по dedup_state
     ranked = ontime.withColumn("rn", F.row_number().over(
         Window.partitionBy("event_id").orderBy("kafka_partition", "kafka_offset")))
     firsts = ranked.where("rn = 1").drop("rn")
@@ -193,7 +193,7 @@ def process(batch, batch_id: int) -> None:
     mark("kafka_dlq")
     order = ["start", "read", "dead_letter", "filter", "dedup", "write", "state", "kafka_dlq"]
     phases = {f"{b}_s": round(t[b] - t[a], 3) for a, b in zip(order, order[1:])}
-    state_keys = state.toDF().count()  # размер состояния дедупликации — после очистки, вне замеров
+    state_keys = state.toDF().count()  # размер состояния дедупликации - после очистки, вне замеров
     append(spark.createDataFrame([(batch_id, total, n_dead, total - n_dead - flags.get("passed", 0), n_late,
                                    dup_in_batch, dup_across, n_clean, wm_ms, state_keys,
                                    round(t["kafka_dlq"] - t["start"], 3), *phases.values())],

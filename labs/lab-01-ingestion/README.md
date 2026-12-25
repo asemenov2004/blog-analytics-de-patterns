@@ -1,7 +1,6 @@
-# Лаба 1 — Паттерны приёма данных (гл. 2)
+# Лаба 1. Паттерны приёма данных (гл. 2)
 
-План и критерии проверки — [PLAN.md](PLAN.md). Полный прогон — [demo.sh](demo.sh), цифры — `results.json`,
-отчёт — `python reports/lab-01/make_report.py`.
+Полный прогон: [demo.sh](demo.sh), цифры: `results.json`, отчёт: `python reports/lab-01/make_report.py`.
 
 | Паттерн | Код | DAG |
 |---|---|---|
@@ -15,7 +14,7 @@
 | Readiness Marker | `S3KeySensor` на `_SUCCESS` + маркер `_COMPLETED` | `visits_hourly_ingest` → `bronze_visits_consumer` |
 | External Trigger | [listener.py](../../pipelines/trigger_listener/listener.py) → Airflow REST API | `devices_full_load` |
 
-Сверка с ground truth генератора — [lab01_checks.py](../../pipelines/spark/checks/lab01_checks.py).
+Сверка с ground truth генератора - [lab01_checks.py](../../pipelines/spark/checks/lab01_checks.py).
 
 ## Стенд для лабы
 
@@ -27,7 +26,7 @@ docker compose -f docker/compose.yml --profile core --profile cdc --profile airf
 - Kafka Connect REST: http://localhost:18083
 - Redpanda Console: http://localhost:18080
 
-## Что пошло не так и чему научило
+## Ограничение
 
-Параллельный бэкфилл в одну Delta-таблицу на S3 сломал её журнал — см. [ADR-0005](../../docs/adr/0005-delta-single-writer-on-s3.md).
+Параллельный бэкфилл в одну Delta-таблицу на S3 сломал её журнал - см. [ADR-0005](../../docs/adr/0005-delta-single-writer-on-s3.md).
 Пишущие DAG'и теперь работают по одному запуску.

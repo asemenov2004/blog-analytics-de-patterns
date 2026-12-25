@@ -71,7 +71,7 @@ res["outcomes"] = {
 }
 res["all_match"] = all(v["expected"] == v["actual"] for v in res["outcomes"].values())
 
-# «Опоздание» в журнале генератора — задержка доставки ≥ late_min_delay_s. В обработке — event_time левее
+# «Опоздание» в журнале генератора - задержка доставки ≥ late_min_delay_s. В обработке - event_time левее
 # водяного знака батча. Обычно это одно и то же, но водяной знак двигается только вместе с обработкой:
 # после простоя задания первый батч видит застывший водяной знак и принимает часть «опоздавших» как
 # своевременные. Поэтому проверяем само правило и отдельно объясняем расхождения с журналом.
@@ -114,7 +114,7 @@ for name in ("static", "dynamic"):
     try:
         views[name] = {r["h"]: r["visits"] for r in spark.read.format("delta").load(path)
                        .select(F.date_format("event_hour", "yyyy-MM-dd'T'HH").alias("h"), "visits").collect()}
-    except Exception:  # noqa: BLE001 — витрины ещё нет (джоба запущена до DAG'ов)
+    except Exception:  # noqa: BLE001 - витрины ещё нет (джоба запущена до DAG'ов)
         views[name] = None
 res["hourly"] = views
 

@@ -1,12 +1,12 @@
 """Лаба 3 (гл. 4): часовые визиты → silver (Data Overwrite) → витрина в Postgres.
 
-Fast Metadata Cleaner (с. 106): витрина dwh.article_visits — view над таблицами на сутки
+Fast Metadata Cleaner (с. 106): витрина dwh.article_visits - view над таблицами на сутки
 dwh.article_visits_dYYYYMMDD. Запуск за час 00 (ветка BranchPythonOperator, пример 4.1) создаёт
 таблицу суток, если её нет, очищает её TRUNCATE и пересобирает view; остальные часы только дописывают.
-Гранулярность идемпотентности — сутки: перезапуск начинается с часа 00.
+Гранулярность идемпотентности - сутки: перезапуск начинается с часа 00.
 Transactional Writer (с. 133): строки часа и запись в dwh.load_audit уходят одной транзакцией.
 Переменная Airflow lab03_load_fault = {"fail_mid_load": true} роняет загрузку между ними,
-{"autocommit": true} — та же загрузка без транзакции. Переменная, а не conf запуска: conf остаётся
+{"autocommit": true} - та же загрузка без транзакции. Переменная, а не conf запуска: conf остаётся
 у запуска навсегда и сработал бы снова при ремонтном перезапуске того же часа.
 """
 from __future__ import annotations
@@ -33,7 +33,7 @@ def day_table(start) -> str:
     return f"dwh.article_visits_d{start:%Y%m%d}"
 
 
-# max_active_runs=1: silver — одна Delta-таблица на S3, писатель должен быть один (ADR-0005);
+# max_active_runs=1: silver - одна Delta-таблица на S3, писатель должен быть один (ADR-0005);
 # к тому же часы одних суток пишут в одну таблицу Postgres, и час 00 должен пройти первым
 @dag(schedule=HOURLY, start_date=datetime(2026, 12, 1), end_date=datetime(2026, 12, 3), catchup=False,
      max_active_runs=1,

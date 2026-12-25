@@ -1,7 +1,7 @@
 """Отчёт по лабораторной № 2 «Паттерны обработки ошибок» (гл. 3 книги Конечны).
 
-Цифры — из labs/lab-02-errors/results.json (прогон demo.sh), листинги — из кода репозитория,
-скриншоты — reports/lab-02/img/*.png (shots.py). Запуск: python reports/lab-02/make_report.py
+Цифры - из labs/lab-02-errors/results.json (прогон demo.sh), листинги - из кода репозитория,
+скриншоты - reports/lab-02/img/*.png (shots.py). Запуск: python reports/lab-02/make_report.py
 """
 from __future__ import annotations
 

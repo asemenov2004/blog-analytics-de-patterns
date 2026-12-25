@@ -1,4 +1,4 @@
-# Лаба 3 — Идемпотентность (гл. 4)
+# Лаба 3. Идемпотентность (гл. 4)
 
 Решения и раскладка паттернов по проекту: [ADR-0008](../../docs/adr/0008-idempotency-layout.md).
 
@@ -9,7 +9,7 @@
 | Transactional Writer | `load_dwh` в DAG (транзакция Postgres), `visits_silver.py --fail-task` (коммит Delta) | после сбоя витрина и silver не меняются; с autocommit остаются частичные строки |
 | Merger | `pipelines/spark/idempotency/users_merge.py --mode merger` | silver/users = таблица users в Postgres; повтор интервала 2 показывает «строки из будущего» |
 | Stateful Merger | тот же скрипт `--mode stateful`, DAG `users_silver_merge` | каждая версия из таблицы состояний = снимок users на конце интервала, до и после бэкфилла |
-| Keyed Idempotency | `pipelines/spark/idempotency/article_windows_stream.py` | падение после батча и рестарт: сумма визитов = числу сообщений в топике; у таблицы с uuid — лишние строки |
+| Keyed Idempotency (в отчёт не вошёл) | `pipelines/spark/idempotency/article_windows_stream.py` | падение после батча и рестарт: сумма визитов = числу сообщений в топике; у таблицы с uuid - лишние строки |
 | Proxy | DAG `devices_proxy` | версии не меняются (md5), `dwh_loader` не может их менять и удалять, view = последний снимок |
 
 Запуск:

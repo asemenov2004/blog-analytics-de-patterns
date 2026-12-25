@@ -3,7 +3,7 @@
 **Статус:** принято · 2026-10-13
 
 ## Контекст
-Нужен брокер с Kafka API и Schema Registry (лаба 6: Schema Compatibility Enforcer).
+Нужен брокер с Kafka API и Schema Registry (Schema Compatibility Enforcer в лабе 5).
 Стенд крутится на ноутбуке с 16 ГБ RAM, под WSL2 выделено 12 ГБ.
 
 ## Решение

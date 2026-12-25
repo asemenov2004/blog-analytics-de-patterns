@@ -29,7 +29,7 @@ def read(topic: str):
 
 
 src = read(args.source).select("key", "value", "headers", "partition", "offset")
-# одна партиция Spark = одна партиция Kafka; внутри — строго по offset
+# одна партиция Spark = одна партиция Kafka; внутри - строго по offset
 (src.repartition("partition").sortWithinPartitions("partition", "offset").drop("offset")
  .write.format("kafka").option("kafka.bootstrap.servers", KAFKA)
  .option("topic", args.target).option("includeHeaders", "true").save())

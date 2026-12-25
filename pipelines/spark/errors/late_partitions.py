@@ -6,7 +6,7 @@
 --mode generate: разделы, где последнее обновление позже последней обработки, раздел раньше текущего
                  и ещё не взят в работу → помечаем is_processed = true и возвращаем список.
 --mode mark:     после интеграции: last_processed_time = cutoff, is_processed = false.
-В DAG задача generate идёт с depends_on_past=True — список выдаёт только один запуск за раз.
+В DAG задача generate идёт с depends_on_past=True - список выдаёт только один запуск за раз.
 """
 import argparse
 import sys

@@ -41,7 +41,7 @@ class Airflow:
         self.token = r.json()["access_token"]
 
     def trigger(self, dag_id: str, run_id: str, conf: dict) -> str:
-        """'created' | 'exists' (повторное событие — запуск уже был, это не ошибка)."""
+        """'created' | 'exists' (повторное событие - запуск уже был, это не ошибка)."""
         for attempt in (1, 2):
             if self.token is None:
                 self._auth()

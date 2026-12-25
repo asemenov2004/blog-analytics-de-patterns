@@ -1,6 +1,6 @@
 """Merger (гл. 4, с. 115) и Stateful Merger (с. 120): изменения users из CDC → Delta silver/users.
 
-Вход — bronze/cdc (Debezium, лаба 1), срез по времени коммита в Postgres [since, until).
+Вход - bronze/cdc (Debezium, лаба 1), срез по времени коммита в Postgres [since, until).
 Внутри среза у пользователя может быть несколько изменений, к MERGE идёт последнее (по LSN).
   --mode merger    только MERGE (пример 4.6): удаление → DELETE, вставка только для неудалённых;
   --mode stateful  три шага рисунка 4.5: восстановить таблицу, если это бэкфилл → MERGE →
@@ -55,7 +55,8 @@ def initial_load() -> str:
     """Очистить таблицу (TRUNCATE из примера 4.13) и залить начальный снимок; вернуть его время."""
     snap = spark.read.format("delta").load(args.snapshot)
     target.delete()
-    snap.select(*COLS, F.lit(None).cast("bigint").alias("cdc_lsn"), F.col("snapshot_ts").alias("cdc_commit_ts"))         .write.format("delta").mode("append").save(args.target)
+    snap.select(*COLS, F.lit(None).cast("bigint").alias("cdc_lsn"), F.col("snapshot_ts").alias("cdc_commit_ts")) \
+        .write.format("delta").mode("append").save(args.target)
     return snap.agg(F.max("snapshot_ts")).first()[0].isoformat()
 
 
@@ -90,7 +91,7 @@ with timer(t, "merge_s"):
                        *[F.col(f"a.{c}").alias(c) for c in COLS[1:]],
                        (F.col("op") == "d").alias("is_deleted"),
                        F.col("source_lsn").alias("cdc_lsn"), F.col("commit_ts").alias("cdc_commit_ts")))
-    # к MERGE — одно последнее изменение на пользователя, иначе целевая строка совпадёт с несколькими
+    # к MERGE - одно последнее изменение на пользователя, иначе целевая строка совпадёт с несколькими
     last = (changes.withColumn("rn", F.row_number().over(
         Window.partitionBy("user_id").orderBy(F.col("cdc_lsn").desc(), F.col("cdc_commit_ts").desc())))
         .where("rn = 1").drop("rn"))

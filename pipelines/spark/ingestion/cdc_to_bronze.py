@@ -2,9 +2,9 @@
 
 Debezium читает журнал WAL Postgres (logical replication, pgoutput) и пишет каждое
 изменение строки в топик. Здесь мы сохраняем конверт как есть: тип операции (c/u/d),
-время в источнике, образы строки до и после — потребители сами решают, хранить ли
+время в источнике, образы строки до и после - потребители сами решают, хранить ли
 историю или только последнее состояние.
-trigger(availableNow) — вычитать всё накопленное и остановиться (удобно для демо и Airflow).
+trigger(availableNow) - вычитать всё накопленное и остановиться (удобно для демо и Airflow).
 """
 import argparse
 import sys
@@ -30,7 +30,7 @@ v = F.col("value").cast("string")
 events = raw.select(
     F.regexp_extract("topic", r"\.([^.]+)$", 1).alias("table"),
     F.get_json_object(v, "$.op").alias("op"),
-    # время коммита в Postgres и время обработки коннектором — из них считаем задержку CDC
+    # время коммита в Postgres и время обработки коннектором - из них считаем задержку CDC
     (F.get_json_object(v, "$.source.ts_ms").cast("long") / 1000).cast("timestamp").alias("commit_ts"),
     (F.get_json_object(v, "$.ts_ms").cast("long") / 1000).cast("timestamp").alias("captured_ts"),
     F.get_json_object(v, "$.source.lsn").cast("long").alias("source_lsn"),

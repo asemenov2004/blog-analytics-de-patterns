@@ -1,6 +1,6 @@
 """Замер лабы 3, подготовка: сутки визитов из landing → таблицы bench.visits_dYYYYMMDD в базе dwh.
 
-Каждые сутки — своя таблица (раскладка Fast Metadata Cleaner). Монолитную таблицу bench.visits_all
+Каждые сутки - своя таблица (раскладка Fast Metadata Cleaner). Монолитную таблицу bench.visits_all
 из них собирает bench.py средствами самого Postgres.
 """
 import argparse

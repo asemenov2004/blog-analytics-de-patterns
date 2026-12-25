@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Лаба 2 — паттерны обработки ошибок (гл. 3). Запуск из корня репозитория (Git Bash / Linux).
+# Лаба 2 - паттерны обработки ошибок (гл. 3). Запуск из корня репозитория (Git Bash / Linux).
 # Около 45 минут: стрим 15 минут (5 модельных часов при --speed 20) с принудительным падением
 # задания посередине, затем бэкфилл интеграторов в Airflow по 6 часовым запускам.
 set -euo pipefail
@@ -37,7 +37,7 @@ docker kill lab02-stream
 $PY $LAB/checkpoint_state.py --out "$LAB/checkpoint_at_kill.json"
 docker rm lab02-stream
 sleep 20
-$DC run -d --name lab02-stream spark $JOB   # тот же checkpoint — продолжение с последнего батча
+$DC run -d --name lab02-stream spark $JOB   # тот же checkpoint - продолжение с последнего батча
 
 wait $GEN
 step "Ждём, пока задание вычитает хвост и остановится само"
@@ -45,7 +45,7 @@ while [ -n "$(docker ps -q --filter name=lab02-stream)" ]; do sleep 10; done
 docker logs lab02-stream 2>&1 | grep RESULT | tail -1
 
 step "Интеграторы: бэкфилл часов 00–05 (каждый запуск видит только то, что было доставлено к нему)"
-# с чистого листа: итог часа в Static — последний записавший запуск, состояние Dynamic — таблица в Delta
+# с чистого листа: итог часа в Static - последний записавший запуск, состояние Dynamic - таблица в Delta
 $DC run --rm -q spark spark-submit /opt/pipelines/spark/errors/reset_integrators.py
 for d in visits_stats_static visits_stats_dynamic; do
   $DC exec -T airflow airflow backfill create --dag-id $d \

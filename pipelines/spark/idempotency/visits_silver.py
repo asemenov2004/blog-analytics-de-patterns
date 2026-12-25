@@ -57,7 +57,7 @@ with timer(t, "write_silver_s"):
             writer.mode("overwrite").option("replaceWhere", part).save(args.output)
         else:
             writer.mode("append").save(args.output)
-    except Exception as e:  # noqa: BLE001 — для демо транзакции фиксируем, что видно после сбоя
+    except Exception as e:  # noqa: BLE001 - для демо транзакции фиксируем, что видно после сбоя
         msg = str(e)
         failed = "сбой задачи записи (--fail-task)" if "--fail-task" in msg else msg.splitlines()[0][:300]
 

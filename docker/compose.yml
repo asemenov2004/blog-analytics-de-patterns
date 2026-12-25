@@ -3,7 +3,7 @@
 #   docker compose -f docker/compose.yml run --rm generator bootstrap
 #   docker compose -f docker/compose.yml run --rm spark spark-submit /opt/pipelines/spark/smoke/delta_s3_smoke.py
 # Профили: core | spark | tools | airflow (Airflow + trigger-listener) | cdc (Kafka Connect + Debezium)
-# Учётные данные — dev-значения по умолчанию, переопределяются в docker/.env (см. .env.example).
+# Учётные данные - dev-значения по умолчанию, переопределяются в docker/.env (см. .env.example).
 name: blog-de
 
 x-s3-env: &s3-env
@@ -82,7 +82,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 30
-    deploy: {resources: {limits: {memory: 768m}}}
+    deploy: {resources: {limits: {memory: 2g}}}
 
   pg-init:
     # Идемпотентно доводит существующий том до актуального состояния (initdb выполняется только на пустом томе)

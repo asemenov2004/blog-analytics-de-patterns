@@ -13,27 +13,26 @@
 |---|---|---|
 | Data Overwrite | `idempotency/visits_silver.py`: час из landing → Delta `silver/visits` через `replaceWhere`; агрегат часа → `staging` в режиме `overwrite` (обычные файлы, пример 4.5) | строки во входных файлах часа |
 | Fast Metadata Cleaner | DAG `visits_dwh_hourly`: таблица на сутки `dwh.article_visits_dYYYYMMDD`, ветка в 00:00 (`BranchPythonOperator`) делает `CREATE IF NOT EXISTS` + `TRUNCATE` + пересборку view `dwh.article_visits` | агрегаты из silver |
-| Transactional Writer | там же, задача `load_dwh`: строки часа и запись в `dwh.load_audit` в одной транзакции Postgres; в Spark-джобе — коммит Delta (флаг `--fail-task` роняет одну задачу записи) | видимость данных после сбоя |
+| Transactional Writer | там же, задача `load_dwh`: строки часа и запись в `dwh.load_audit` в одной транзакции Postgres; в Spark-джобе - коммит Delta (флаг `--fail-task` роняет одну задачу записи) | видимость данных после сбоя |
 | Merger | `idempotency/users_merge.py --mode merger`: CDC `users` из bronze → Delta `silver/users`, `MERGE` с удалением и условием `NOT is_deleted` на вставке | таблица `users` в Postgres |
 | Stateful Merger | тот же скрипт `--mode stateful` + DAG `users_silver_merge`: таблица `silver/users_versions` (интервал → версия Delta), восстановление `RESTORE` при бэкфилле | снимки `users` на границах интервалов |
 | Keyed Idempotency | `idempotency/article_windows_stream.py`: окна по 5 минут на статью, ключ `(article_id, window_start)`, `INSERT … ON CONFLICT DO UPDATE` в `dwh.article_windows`; для сравнения ключ `uuid` | число доставленных генератором визитов |
 | Proxy | DAG `devices_proxy`: каждый снимок → новая `dwh.devices_v<время запуска>`, после загрузки владелец меняется на `dwh_archive` (запись запрещена), view `dwh.devices` переключается на новую версию | строки снимка поставщика |
 
 Детали:
-- Гранулярность Fast Metadata Cleaner — сутки: бэкфилл идёт с часа 00 (так в книге с недельными
+- Гранулярность Fast Metadata Cleaner - сутки: бэкфилл идёт с часа 00 (так в книге с недельными
   таблицами). Повтор одного часа без часа 00 дописывает строки, это свойство паттерна (с. 110).
 - Начальное состояние пользователей: Debezium в лабе 1 стартовал без снимка существующих строк,
   поэтому в CDC есть только изменения. Перед интервалами снимается `users` по JDBC
   (`users_snapshot.py` → `bronze/users_snapshot`), первый запуск (нет версии предыдущего) очищает
-  таблицу, заливает снимок и применяет изменения с момента снимка; остальные — только свой
+  таблицу, заливает снимок и применяет изменения с момента снимка; остальные - только свой
   интервал по `commit_ts`. Восстановление, слияние и запись
   версии выполняются одной Spark-джобой по шагам: если упадёт запись версии, повтор задачи
   увидит лишнюю версию и откатит её, так что объединение шагов корректность не ломает.
 - Proxy: загрузку делает роль `dwh_loader` (не суперпользователь, только `CREATE` в схеме),
-  «заморозку» (`ALTER TABLE … OWNER TO dwh_archive`) — администратор. После неё `dwh_loader`
+  «заморозку» (`ALTER TABLE … OWNER TO dwh_archive`) - администратор. После неё `dwh_loader`
   не может ни менять, ни удалять версию, но может переключать view.
-- Keyed Idempotency: окна фиксированные, поэтому ключ из `event_time` неизменяем. Сессионные
-  ключи из времени добавления (пример 4.15) появятся в лабе 5 вместе с сессиями.
+- Keyed Idempotency: окна фиксированные, поэтому ключ из `event_time` неизменяем.
 
 ## Последствия
 - Каждая проверка сравнивает результат с данными, которых пайплайн не касался (файлы, Postgres,

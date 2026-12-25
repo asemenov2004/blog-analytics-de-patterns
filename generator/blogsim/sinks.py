@@ -1,6 +1,6 @@
 """Приёмники записей и журнал ground truth.
 
-Storage — куда класть байты (локальный каталог или S3). PartitionedSink раскладывает
+Storage - куда класть байты (локальный каталог или S3). PartitionedSink раскладывает
 записи по партициям date=/hour= времени доставки и после закрытия партиции ставит _SUCCESS.
 """
 from __future__ import annotations

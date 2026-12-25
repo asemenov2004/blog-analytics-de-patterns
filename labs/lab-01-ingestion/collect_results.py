@@ -38,7 +38,7 @@ def spark_result(script: str, *args: str) -> dict:
 
 
 def result_from_log(dag_id: str, run_id: str, task_id: str, try_number: int):
-    """Строка RESULT из лога задачи — для запусков, где в XCom попала другая последняя строка."""
+    """Строка RESULT из лога задачи - для запусков, где в XCom попала другая последняя строка."""
     from urllib.parse import quote
 
     log = af.api("GET", f"/api/v2/dags/{dag_id}/dagRuns/{quote(run_id, safe='')}/taskInstances/{task_id}"

@@ -1,7 +1,7 @@
 """Smoke-проверка стенда: Spark читает landing (S3) и Kafka, пишет и читает Delta в lake.
 
 spark-submit /opt/pipelines/spark/smoke/delta_s3_smoke.py [--topic visits]
-Печатает JSON со счётчиками — их сверяем с summary.json генератора.
+Печатает JSON со счётчиками - их сверяем с summary.json генератора.
 """
 import argparse
 import json

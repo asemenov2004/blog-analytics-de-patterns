@@ -24,7 +24,7 @@ from meta import fix_meta
 LIB = Path(__file__).resolve().parent
 TEMPLATE = LIB / "template_title.docx"
 DISCIPLINE = "Технологии коллективной разработки"
-# Преподаватель: (должность с «Проверил/Проверила», ФИО). None — оставить пустую строку под подпись.
+# Преподаватель: (должность с «Проверил/Проверила», ФИО). None - оставить пустую строку под подпись.
 # TODO: уточнить должность и форму «Проверил/Проверила», напр. ("Проверил доцент", ...).
 TEACHER: tuple[str, str] | None = ("Проверил", "Чернышев-Придворов Ю. Г.")
 
@@ -59,7 +59,7 @@ class Report:
             elif t.startswith("Проверил"):
                 who, name = teacher or ("Проверил", "")
                 # отступ как у строки студента, но длинная фамилия «съедает» часть пробелов, иначе строка
-                # переносится (шрифт пропорциональный — выравнивание приблизительное)
+                # переносится (шрифт пропорциональный - выравнивание приблизительное)
                 student = next(x.text for x in self.d.paragraphs if x.text.startswith("Выполнил"))
                 k, student_name = student.index("_"), student.rsplit("     ", 1)[-1]
                 pad = max(2, k - len(who) - max(0, len(name) - len(student_name)))

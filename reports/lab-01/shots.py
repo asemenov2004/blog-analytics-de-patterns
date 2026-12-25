@@ -28,7 +28,7 @@ def main() -> None:
         browser = p.chromium.launch(channel="msedge", headless=True)
         page = browser.new_page(viewport={"width": 1600, "height": 900})
         page.goto(f"{AIRFLOW}/auth/login", wait_until="load")
-        page.wait_for_selector("input[name=username]", timeout=60000)  # форма — SPA, рисуется не сразу
+        page.wait_for_selector("input[name=username]", timeout=60000)  # форма - SPA, рисуется не сразу
         page.fill("input[name=username]", "admin")
         page.fill("input[name=password]", "admin")
         page.keyboard.press("Enter")

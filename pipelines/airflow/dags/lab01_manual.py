@@ -1,8 +1,8 @@
 """Ручные DAG'и лабы 1: CDC → bronze, Compactor, репликация в staging.
 
-cdc_to_bronze      — вычитать накопленные события Debezium в bronze (в проде это постоянный стрим)
-visits_compaction  — стрим visits мелкими микробатчами → OPTIMIZE + VACUUM
-replicate_to_staging — Passthrough (файлы и Kafka) и Transformation (users без PII)
+cdc_to_bronze      - вычитать накопленные события Debezium в bronze (в проде это постоянный стрим)
+visits_compaction  - стрим visits мелкими микробатчами → OPTIMIZE + VACUUM
+replicate_to_staging - Passthrough (файлы и Kafka) и Transformation (users без PII)
 """
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
-"""SparkJob — запуск Spark-джобы отдельным контейнером blog-de/spark:local.
+"""SparkJob - запуск Spark-джобы отдельным контейнером blog-de/spark:local.
 
-Локальный аналог SparkKubernetesOperator из примеров книги: каждая задача — свой
+Локальный аналог SparkKubernetesOperator из примеров книги: каждая задача - свой
 контейнер в сети стенда. Каталог pipelines монтируется с хоста; путь к нему на хосте
 узнаём у Docker, посмотрев на монтирования собственного контейнера Airflow.
 """
@@ -28,7 +28,7 @@ def host_pipelines_dir() -> str:
 
 
 class SparkJob(DockerOperator):
-    """script — путь относительно pipelines/spark, args — строка аргументов (шаблонизируется)."""
+    """script - путь относительно pipelines/spark, args - строка аргументов (шаблонизируется)."""
 
     def __init__(self, *, script: str, args: str = "", **kwargs):
         super().__init__(
@@ -48,7 +48,7 @@ class SparkJob(DockerOperator):
     def execute(self, context):
         self.mounts = [Mount(target="/opt/pipelines", source=host_pipelines_dir(), type="bind", read_only=True)]
         lines = super().execute(context) or []
-        # JVM при остановке может напечатать что-то после RESULT — ищем саму строку результата
+        # JVM при остановке может напечатать что-то после RESULT - ищем саму строку результата
         lines = lines if isinstance(lines, list) else [lines]
         return next((line for line in reversed(lines) if "RESULT " in str(line)), lines[-1] if lines else None)
 

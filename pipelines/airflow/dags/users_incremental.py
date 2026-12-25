@@ -1,6 +1,6 @@
 """Incremental Loader на дельта-колонке (гл. 2, с. 34): users из Postgres по updated_at.
 
-Окно запуска = [data_interval_start, data_interval_end) — ограниченное окно из книги,
+Окно запуска = [data_interval_start, data_interval_end) - ограниченное окно из книги,
 чтобы бэкфилл не превращался в полную загрузку.
 """
 from __future__ import annotations

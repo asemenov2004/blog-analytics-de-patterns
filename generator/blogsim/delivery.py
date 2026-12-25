@@ -37,7 +37,7 @@ def iso(t: float) -> str:
 
 
 def payload(v: Visit, version: int) -> dict:
-    """v1 — базовая; v2 — +device_type (совместимо); v3 — article_id→content_id,
+    """v1 - базовая; v2 - +device_type (совместимо); v3 - article_id→content_id,
     event_time в epoch ms (несовместимо)."""
     p = {
         "event_id": v.event_id,
@@ -97,7 +97,7 @@ class Delivery:
         return t if end is None else end + self.rng.uniform(0, 5)
 
     def records(self, end: float | None = None, drain: bool = True) -> Iterator[Record]:
-        """drain=False — не выдавать записи с arrival >= end (режим stream)."""
+        """drain=False - не выдавать записи с arrival >= end (режим stream)."""
         d = self.cfg.defects
         heap: list[tuple[float, int, Record]] = []
         n = seq = 0

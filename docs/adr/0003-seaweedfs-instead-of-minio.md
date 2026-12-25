@@ -8,10 +8,8 @@
 
 ## Решение
 SeaweedFS (`chrislusf/seaweedfs:4.48`) в режиме `weed server -s3`: master, volume, filer и S3 API
-в одном контейнере. Доступ — identities в s3.json, собирается из окружения при старте.
+в одном контейнере. Доступ - identities в s3.json, собирается из окружения при старте.
 
 ## Последствия
 - Воспроизводимо: образ с версионным тегом доступен в Docker Hub.
 - Spark (S3A, path-style) и boto3 работают без изменений.
-- Лаба 10 (Fine-Grained Accessor for Resources): права задаются через identities SeaweedFS вместо
-  политик MinIO. По-прежнему эмуляция IAM, статус 🟡.
